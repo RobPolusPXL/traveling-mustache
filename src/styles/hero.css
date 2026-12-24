@@ -1,0 +1,56 @@
+/* Grote openingsfoto met titel. */
+.hero { position: relative; height: min(90vh, 880px); min-height: 560px; background: #243c38; overflow: hidden; color: #fff; display: flex; align-items: flex-end; }
+.hero.short { height: min(78vh, 720px); }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: settle 2.6s ease-out both; }
+@keyframes settle { from { transform: scale(1.06); } to { transform: scale(1); } }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to top, rgba(6,22,20,.7) 0%, rgba(6,22,20,.15) 45%, rgba(6,22,20,0) 65%), linear-gradient(to bottom, rgba(6,22,20,.4), rgba(6,22,20,0) 22%); }
+.hero-text { position: relative; z-index: 2; width: 100%; padding-bottom: 64px; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.hero h1 { color: #fff; font-weight: 800; font-size: clamp(44px, 6.5vw, 96px); max-width: 42vw; min-width: min(100%, 9ch); line-height: .96; letter-spacing: -.035em; margin-top: 14px; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
+.hero p { margin: 22px 0 0; max-width: 34ch; font-size: clamp(18px, 2vw, 22px); line-height: 1.5; color: rgba(255,255,255,.94); }
+.hero .label { color: #fff; opacity: .9; }
+
+/* reis en plaats: lange titels mogen breder en kleiner, en botsen niet met de kop */
+#trip .hero h1, .place-hero h1 { font-size: clamp(36px, 5vw, 72px); max-width: min(62vw, 900px); }
+.place-hero .hero-text { padding-top: 120px; }
+
+/* stempel op een reispagina */
+.stamp { flex: none; display: inline-grid; place-items: center; text-align: center; width: 150px; height: 150px; border-radius: 50%; color: #fff;
+  border: 2px solid; outline: 2px solid; outline-offset: -8px; transform: rotate(-9deg); font: 700 12px/1.25 var(--body); letter-spacing: .08em; text-transform: uppercase; padding: 14px; }
+.stamp b { display: block; font: 800 20px/1 var(--display); letter-spacing: -.01em; text-transform: none; margin: 4px 0; }
+
+/* podcast op een landpagina: kaartje rechtsonder in de foto, op gsm onder het feitenblok */
+.podcast-hero { position: absolute; left: 0; right: 0; bottom: 80px; z-index: 3; display: flex; justify-content: flex-end; pointer-events: none; }
+.podcast-mob { display: none; }
+.podcast-kaart { pointer-events: auto; display: inline-flex; align-items: center; gap: 11px; max-width: 300px; padding: 9px 15px 9px 11px; border-radius: 10px; background: #17403d; color: #fff; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.28); transition: transform .2s ease, background .2s ease; }
+.podcast-kaart:hover { background: #1f5551; transform: translateY(-1px); }
+.podcast-kaart svg { width: 30px; height: 30px; flex: none; }
+.podcast-kaart b { display: block; font-size: 14px; line-height: 1.25; }
+.podcast-kaart small { display: block; margin-top: 1px; font-size: 12px; line-height: 1.3; opacity: .9; }
+.has-podcast .hero-text { padding-bottom: 92px; }
+
+@media (max-width: 700px) {
+  .hero h1, #trip .hero h1, .place-hero h1 { max-width: 100%; }
+  .stamp { display: none; }
+  .place-hero .hero-text { padding-bottom: 40px; }
+  .has-podcast .hero-text { padding-bottom: 64px; }
+  .podcast-hero { display: none; }
+  .podcast-mob { display: block; margin-top: 14px; }
+  .podcast-mob .podcast-kaart { display: flex; max-width: none; padding: 11px 14px; border-radius: 14px; }
+}
+
+/* homepage: foto onderaan afsnijden, tekst rechts naast het stel; op smalle schermen tekst bovenaan */
+#hero { align-items: flex-start; }
+#hero > img { object-position: 50% 0; }
+#hero::before { background: linear-gradient(to bottom, rgba(6,22,20,.5) 0%, rgba(6,22,20,.22) 45%, rgba(6,22,20,0) 70%); }
+#hero .hero-text { justify-content: flex-end; padding-top: 120px; padding-bottom: 0; }
+#hero .hero-text > div { max-width: min(42vw, 580px); text-align: right; }
+#hero h1 { max-width: 100%; font-size: clamp(44px, 5.4vw, 80px); }
+#hero p { margin-left: auto; text-shadow: 0 1px 14px rgba(0,0,0,.55); }
+@media (max-width: 900px) {
+  #hero > img { object-position: 39% 0; }
+  #hero::before { background: linear-gradient(to bottom, rgba(6,22,20,.62) 0%, rgba(6,22,20,.3) 48%, rgba(6,22,20,0) 70%); }
+  #hero .hero-text { padding-top: 96px; justify-content: flex-start; }
+  #hero .hero-text > div { max-width: 100%; text-align: left; }
+  #hero p { margin-left: 0; text-shadow: none; }
+}

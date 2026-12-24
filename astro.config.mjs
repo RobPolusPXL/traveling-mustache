@@ -11,4 +11,5 @@ export default defineConfig({
   trailingSlash: "always",
   build: { format: "directory", inlineStylesheets: "never" },
   devToolbar: { enabled: false },
+  vite: { build: { cssTarget: "safari15" } }, // geneste css omzetten voor oudere iPhones
 });

@@ -1,6 +1,7 @@
 ---
-const { items, cls = "" } = Astro.props;
+interface Props { items: string[] }
+const { items } = Astro.props;
 ---
-<ul class:list={["tips", cls, { multi: items.length > 1 }]}>
+<ul class:list={["kader", "tips", { multi: items.length > 1 }]}>
   {items.map((x) => <li>{x}</li>)}
 </ul>

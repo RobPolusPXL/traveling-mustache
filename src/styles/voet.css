@@ -1,0 +1,7 @@
+footer { margin-top: 96px; background: var(--ink); color: #b4c4bf; font-size: 15px; padding: 44px 0 56px; }
+footer .logo { display: flex; width: fit-content; margin-bottom: 14px; }
+footer .lk { height: 75px; }
+footer .foot-line { margin: 0; }
+footer .insta { display: inline-flex; align-items: center; gap: 9px; margin-top: 18px; color: #fff; text-decoration: none; font-weight: 600; }
+footer .insta:hover span { text-decoration: underline; }
+@media (max-width: 700px) { footer .lk { width: 100%; max-width: min(340px, 100%); height: auto; } }

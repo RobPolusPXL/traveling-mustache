@@ -1,0 +1,71 @@
+/* Foto's bij een reisdag en op een plaatspagina, en de schermvullende weergave. */
+
+/* raster van 6 kolommen; n1 tot n5 is het aantal foto's bij een reisdag */
+.d-photos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
+.d-photos figure { grid-column: span 3; min-width: 0; }
+.d-photos figcaption { margin-top: 6px; }
+.d-photos .photo { aspect-ratio: 3 / 2; }
+.d-photos:where(.n1, .n3, .n5) figure:first-child { grid-column: span 6; }
+.d-photos:where(.n1, .n3, .n5) figure:first-child .photo { aspect-ratio: 16 / 9; }
+@media (max-width: 700px) {
+  .d-photos { gap: 8px; }
+  .d-photos .photo { aspect-ratio: 4 / 3; }
+  .d-photos:where(:not(.n3, .n5)) figure:first-child .photo { aspect-ratio: 16 / 10; }
+}
+
+/* galerij van een plaats: de breedte per foto staat in de data (span 2, 3, 4 of 6) */
+.hike-gal {
+  figure.sp2 { grid-column: span 2; }
+  figure.sp4 { grid-column: span 4; }
+  figure.sp6, .gal-text, .frame-cell { grid-column: span 6; }
+  figure.ctr { grid-column: 3 / span 2; }
+  figure.sp6 .photo { aspect-ratio: 16 / 9; }
+  figure.tall .photo { aspect-ratio: 2 / 3; }
+  figure.fill .photo { height: 100%; aspect-ratio: auto; }
+  figure.nat .photo { aspect-ratio: auto; }
+  figure.nat .photo img { height: auto; }
+  figure.strava-cell.sp6 { aspect-ratio: 16 / 9; }
+}
+.video-cell video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; display: block; background: #0b1f1c; }
+.video-cell.tall video { aspect-ratio: 2 / 3; object-fit: cover; }
+.strava-cell, .frame-cell { position: relative; border-radius: 14px; overflow: hidden; background: #f4f1ea; }
+/* de maten komen van Strava zelf, vandaar !important */
+.strava-cell > *, .strava-cell iframe { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; border: 0; }
+.frame-cell iframe { display: block; width: 100%; height: 640px; border: 0; }
+
+.gal-text { margin: 22px 0 10px; }
+.gal-text h2 { font-size: clamp(22px, 2.4vw, 28px); margin: 0 0 12px; }
+.gal-text p { margin: 0 0 1.1em; line-height: 1.7; }
+.gal-links { display: inline-flex; align-items: center; gap: 8px; margin-left: 4px; vertical-align: middle; }
+.gal-link { display: inline-flex; align-items: center; text-decoration: none; }
+.gal-link svg { width: 26px; height: 26px; flex: none; transition: transform .2s ease; }
+.gal-link:hover svg { transform: scale(1.12); }
+
+@media (max-width: 700px) {
+  .hike-gal {
+    grid-auto-flow: dense;
+    figure { grid-column: span 6; }
+    figure.sp2 { grid-column: span 3; }
+    figure.sp4 { grid-column: span 6; }
+    figure.ctr { grid-column: 2 / span 4; }
+    figure.strava-cell { grid-column: span 6; aspect-ratio: 4 / 3; }
+  }
+  .frame-cell iframe { height: 520px; }
+}
+
+/* plaats zonder galerij: één of twee grote foto's */
+.s-photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 48px; }
+.s-photos .photo { aspect-ratio: 16 / 9; border-radius: 24px; }
+.s-photos.two { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.s-photos.two .photo { aspect-ratio: auto; height: 100%; min-height: 280px; }
+@media (max-width: 760px) { .s-photos.two { grid-template-columns: minmax(0, 1fr); } .s-photos.two .photo { aspect-ratio: 4 / 3; height: auto; min-height: 0; } }
+
+/* schermvullende foto (scripts/lightbox.ts) */
+.photo img[role="button"] { cursor: zoom-in; }
+.photo img[role="button"]:focus-visible { outline-offset: -3px; }
+.lightbox { position: fixed; inset: 0; z-index: 1000; background: #070d0c; display: none; align-items: center; justify-content: center; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100vw; max-height: 100vh; max-height: 100dvh; object-fit: contain; touch-action: pinch-zoom; user-select: none; -webkit-user-select: none; }
+.lb-close { position: absolute; top: 10px; right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; z-index: 2; }
+.lb-count { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: rgba(255,255,255,.75); font-size: 14px; pointer-events: none; }
+.lb-open { overflow: hidden; }

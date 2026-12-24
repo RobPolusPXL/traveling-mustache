@@ -1,8 +1,60 @@
 ---
 import Base from "../layouts/Base.astro";
-import HomeMain from "../components/HomeMain.astro";
-import { HOME_DESC, SITE_NAME } from "../config.js";
+import Hero from "../components/ui/Hero.astro";
+import Carousel from "../components/ui/Carousel.astro";
+import PlaceCard from "../components/ui/PlaceCard.astro";
+import WereldKaart from "../components/WereldKaart.astro";
+import { recenteReizen, soon, parks } from "../lib/home";
+import { perWerelddeel } from "../lib/menu";
+import { excerpt } from "../lib/util";
+import { HOME_DESC, HOME_IMAGE } from "../config";
 ---
-<Base title={SITE_NAME} description={HOME_DESC} path="" leaflet>
-  <HomeMain />
+<Base description={HOME_DESC} path="">
+  <section class="hero" id="hero">
+    <Hero photo={HOME_IMAGE} label="Reisblog van Rob en Joke" title="Op zoek naar unieke plaatsen"
+      text="Reisinspiratie per land, enkel over plaatsen en dingen die we zelf beleefden." />
+  </section>
+
+  <section class="wrap" id="bestemmingen">
+    <div class="block-head"><h2>Bestemmingen</h2><p>De praktische kant: wanneer gaan, er geraken en wat de moeite waard is.</p></div>
+    {perWerelddeel.map((g) => (
+      <section class="cont">
+        <h3 class="cont-kop">{g.name}</h3>
+        <Carousel>
+          {g.items.map((c) => <PlaceCard href={c.href} photo={c.cover} vlag={c.vlag} title={c.name} text={c.tagline} />)}
+        </Carousel>
+      </section>
+    ))}
+    <div class="soon-list">
+      {soon.length > 0 && (
+        <Fragment>
+          <h3>Hier volgen nog meer bestemmingen</h3>
+          <ul>{soon.map((c) => <li><a class="chip" href={c.href}>{c.name}</a></li>)}</ul>
+        </Fragment>
+      )}
+    </div>
+  </section>
+
+  <section class="wrap map-wrap" id="kaart">
+    <div class="block-head"><h2>Op de kaart</h2><p>Klik op een land om de bestemming te bekijken.</p></div>
+    <WereldKaart />
+  </section>
+
+  <section class="wrap" id="reizen">
+    <div class="block-head"><h2>Onze reizen</h2><p>Het verhaal van elke reis, dag per dag.</p></div>
+    <Carousel>
+      {recenteReizen.map((t) => <PlaceCard href={t.href} photo={t.cover} label={`${t.period} · ${t.nights} nachten`} title={t.title} text={t.tagline} />)}
+    </Carousel>
+  </section>
+
+  {parks.length > 0 && (
+    <section class="wrap" id="pretparken">
+      <div class="block-head"><h2>Pretparken</h2><p>Achtbanen, wachtrijen en tips voor de parken die we bezochten.</p></div>
+      <Carousel>
+        {parks.map(({ land, park }) => (
+          <PlaceCard href={park.href} photo={park.hero ?? park.photos[0]} label={`Pretpark · ${land.name}`} title={park.t} text={park.text && excerpt(park.text, 110)} />
+        ))}
+      </Carousel>
+    </section>
+  )}
 </Base>

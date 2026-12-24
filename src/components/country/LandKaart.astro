@@ -1,0 +1,11 @@
+---
+// Kleine kaart met genummerde plaatsen (naast de fotokaarten, dus zelf niet nodig voor een schermlezer).
+import { jsonVoorHtml } from "../../lib/util";
+export interface Props { iso: string; pins: { t: string; pin: [number, number]; href: string }[] }
+const { iso, pins } = Astro.props;
+---
+<div class="place-map" id="countryMap" aria-hidden="true"></div>
+<script type="application/json" id="country-map-data" is:inline set:html={jsonVoorHtml({ iso, pins })} />
+<script>
+  import "../../scripts/country-map";
+</script>

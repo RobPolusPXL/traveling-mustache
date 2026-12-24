@@ -1,39 +1,36 @@
 ---
-// Inhoud van een plaatspagina (zonder <article>).
+// Inhoud van een plaatspagina.
 import Hero from "../ui/Hero.astro";
 import Figure from "../ui/Figure.astro";
 import PlaceCard from "../ui/PlaceCard.astro";
-import StoryBox from "../ui/StoryBox.astro";
-import WarnBlocks from "../ui/WarnBlocks.astro";
-import GoldTip from "../ui/GoldTip.astro";
-import Mening from "../ui/Mening.astro";
+import Kader from "../ui/Kader.astro";
+import Snorren from "../ui/Snorren.astro";
 import Facts from "../ui/Facts.astro";
 import Tips from "../ui/Tips.astro";
 import Arrow from "../ui/Arrow.astro";
 import Gallery from "./Gallery.astro";
-import { countryBySlug } from "../../lib/data.js";
-import { places } from "../../lib/places.js";
-import { SIZES } from "../../lib/sizes.js";
-import { u, cpath, excerpt, rich } from "../../lib/util.js";
+import type { Land, Plaats } from "../../lib/data";
+import { SIZES } from "../../lib/sizes";
+import { u, excerpt, kaartRaster, rich } from "../../lib/util";
 
+interface Props { c: Land; a: Plaats }
 const { c, a } = Astro.props;
-const pl = places(c);
-const i = pl.indexOf(a);
-const prev = pl[i - 1], next = pl[i + 1];
-const parent = a.in ? pl.find((x) => x.t === a.in) : null;
-const kids = a.city ? pl.filter((x) => x.in === a.t) : [];
-const aantal = (n) => (n > 3 ? "many" : n);
+const i = c.places.indexOf(a);
+const prev = c.places[i - 1], next = c.places[i + 1];
+const stad = c.places.find((x) => x.city && x.t === a.in);
+const inDeStad = a.city ? c.places.filter((x) => x.in === a.t) : [];
+const waarschuwingen = a.warn.map(({ label, h, p }) => ({ label, titel: h, p: p ? [p] : [] }));
 ---
 {a.hero && (
   <section class="hero short place-hero">
-    <Hero src={a.hero.src} alt={a.hero.alt} label={c.name} title={a.t} text={a.text} />
+    <Hero photo={a.hero} label={c.name} title={a.t} text={a.text} />
   </section>
 )}
 <div class="wrap">
-  <div class="crumbs">
-    <a href={u("#bestemmingen")}>Bestemmingen</a> › <a href={cpath(c)}>{c.name}</a> ›{" "}
-    {parent && <Fragment><a href={`${cpath(c)}${parent.slug}/`}>{parent.t}</a> › </Fragment>}<span>{a.t}</span>
-  </div>
+  <nav class="crumbs" aria-label="Kruimelpad">
+    <a href={u("#bestemmingen")}>Bestemmingen</a> › <a href={c.href}>{c.name}</a> ›{" "}
+    {stad && <Fragment><a href={stad.href}>{stad.t}</a> › </Fragment>}<span>{a.t}</span>
+  </nav>
 
   {!a.hero && (
     <div class="s-head">
@@ -43,47 +40,43 @@ const aantal = (n) => (n > 3 ? "many" : n);
     </div>
   )}
 
-  {a.ok === false && <p class="concept-note s-note">Concept: dit is nog niet bevestigd.</p>}
+  {!a.ok && <p class="concept-note">Concept: dit is nog niet bevestigd.</p>}
 
-  {a.body && (
+  {a.body.length > 0 && (
     <div class="s-body">
-      {a.body.map((b) => b.box
-        ? <StoryBox label={b.label} p={b.p} />
+      {a.body.map((b) => "box" in b
+        ? <Kader soort="anekdote" label={b.label} p={b.p} />
         : <Fragment><h2>{b.h}</h2>{b.p.map((p) => <p set:html={rich(p)} />)}</Fragment>)}
     </div>
   )}
 
-  {kids.length > 0 && (
-    <div class="places city-places" data-n={aantal(kids.length)}>
-      {kids.map((k) => <PlaceCard href={`${cpath(c)}${k.slug}/`} photo={k.photos[0]} title={k.t} text={k.text && excerpt(k.text, 90)} />)}
+  {inDeStad.length > 0 && (
+    <div class="places city-places" data-n={kaartRaster(inDeStad.length)}>
+      {inDeStad.map((p) => <PlaceCard href={p.href} photo={p.photos[0]} title={p.t} text={p.text && excerpt(p.text, 90)} />)}
     </div>
   )}
 
-  {a.warn && <WarnBlocks warn={a.warn} />}
-  {a.goldTip && <GoldTip {...a.goldTip} />}
-  {a.mening && <Mening {...a.mening} />}
+  {waarschuwingen.length > 1
+    ? <div class="warn-row">{waarschuwingen.map((w) => <Kader soort="waarschuwing" {...w} />)}</div>
+    : waarschuwingen.map((w) => <Kader soort="waarschuwing" {...w} />)}
+  {a.goldTip && <Kader soort="goud" {...a.goldTip} />}
+  {a.mening && <Kader soort="mening" id="mening" p={a.mening.p}><Snorren score={a.mening.score} /></Kader>}
 
-  {a.gallery
+  {a.gallery.length > 0
     ? <Gallery items={a.gallery} embed={a.stravaEmbed} frame={a.frameHtml} />
     : !a.city && <div class:list={["s-photos", { two: a.photos.length === 2 }]}>{a.photos.map((g) => <Figure g={g} sizes={a.photos.length === 2 ? SIZES.tweeFotos : SIZES.vol} />)}</div>}
 
-  {a.story && [].concat(a.story).map((st) => <StoryBox {...st} />)}
+  {a.story.map((s) => <Kader soort="anekdote" {...s} />)}
 
-  {a.practical && a.practical.length > 0 && <div class="s-practical"><h2>Praktisch</h2><Facts items={a.practical} /></div>}
+  {a.practical.length > 0 && <div class="s-practical"><h2>Praktisch</h2><Facts items={a.practical} /></div>}
 
-  {a.tips && a.tips.length > 0 && <Tips items={a.tips} cls="s-tips" />}
-
-  {a.sources && a.sources.length > 0 && a.showSources === true && (
-    <p class="s-sources">{a.sourcesLabel || "Bronnen"}: {a.sources.map((s, n) => <Fragment>{n !== 0 && " · "}<a href={s.url} rel="noopener">{s.t}</a></Fragment>)}</p>
-  )}
+  {a.tips.length > 0 && <Tips items={a.tips} />}
 
   {a.related && (
-    <div class="s-more s-related">
+    <div class="s-more">
       <h2>{a.related.q}</h2>
       <div class="s-nav">
-        {a.related.links.map((l) => (
-          <a class="prev" href={`${cpath(countryBySlug(l.c))}${l.s ? l.s + "/" : ""}`}><small>{l.small}</small><b>{l.b}</b></a>
-        ))}
+        {a.related.links.map((l) => <a class="prev" href={l.href}><small>{l.small}</small><b>{l.b}</b></a>)}
       </div>
     </div>
   )}
@@ -91,9 +84,9 @@ const aantal = (n) => (n > 3 ? "many" : n);
   <div class="s-more">
     <h2>Meer in {c.name}</h2>
     <div class="s-nav">
-      {prev && <a class="prev" href={`${cpath(c)}${prev.slug}/`}><small>Vorige</small><b>{prev.t}</b></a>}
-      {next && <a class="next" href={`${cpath(c)}${next.slug}/`}><small>Volgende</small><b>{next.t}</b></a>}
+      {prev && <a class="prev" href={prev.href}><small>Vorige</small><b>{prev.t}</b></a>}
+      {next && <a class="next" href={next.href}><small>Volgende</small><b>{next.t}</b></a>}
     </div>
-    <a class="back" href={cpath(c)}><Arrow /> Terug naar {c.name}</a>
+    <a class="back" href={c.href}><Arrow /> Terug naar {c.name}</a>
   </div>
 </div>

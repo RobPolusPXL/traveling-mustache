@@ -1,0 +1,13 @@
+/* De volgorde telt: algemeen eerst, onderdelen daarna. */
+@import "./lettertypes.css";
+@import "./basis.css";
+@import "./kop.css";
+@import "./hero.css";
+@import "./kaarten.css";
+@import "./land.css";
+@import "./plaats.css";
+@import "./reis.css";
+@import "./fotos.css";
+@import "./kader.css";
+@import "./landkaart.css";
+@import "./voet.css";

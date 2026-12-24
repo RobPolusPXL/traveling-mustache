@@ -1,10 +1,10 @@
 ---
 // Openingsfoto met titel; de slot is voor iets rechtsonder (bv. een stempel).
-import { foto } from "../../lib/util.js";
-import { fotomaat, fotoSrcset } from "../../lib/fotomaat.js";
-const { src, alt, label, title, text } = Astro.props;
+import { fotoAttrs } from "../../lib/fotomaat";
+interface Props { photo: { src: string; alt: string }; label?: string; title: string; text?: string }
+const { photo, label, title, text } = Astro.props;
 ---
-<img src={foto(src)} srcset={fotoSrcset(src)} sizes={fotoSrcset(src) && "100vw"} alt={alt} {...fotomaat(src)} fetchpriority="high">
+<img {...fotoAttrs(photo.src, "100vw")} alt={photo.alt} fetchpriority="high">
 <div class="wrap hero-text">
   <div>
     {label && <span class="label">{label}</span>}

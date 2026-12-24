@@ -1,67 +1,61 @@
 ---
-import "../styles/style.css";
+// De gedeelde pagina: head, kop, inhoud en voet.
+import "../styles/index.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { u, BASE, foto } from "../lib/util.js";
-import { fotomaat } from "../lib/fotomaat.js";
-import { SITE_NAME, HOME_IMAGE } from "../config.js";
+import NaarBoven from "../components/NaarBoven.astro";
+import { u, BASE, foto } from "../lib/util";
+import { fotomaat } from "../lib/fotomaat";
+import { SITE_NAME, HOME_IMAGE } from "../config";
 import figtree from "../fonts/figtree-latin-wght-normal.woff2?url";
 import bricolage from "../fonts/bricolage-grotesque-latin-wght-normal.woff2?url";
 
 interface Props {
-  title: string;
+  title?: string; // zonder de naam van de site; leeg voor de homepage
   description: string;
   path: string; // pad binnen de site, bv. "bestemmingen/bahamas/" (leeg voor de homepage)
-  hasHero?: boolean;
+  hasHero?: boolean; // de kop ligt over de openingsfoto
   noindex?: boolean;
-  leaflet?: boolean; // pagina bevat een kaart
-  strava?: boolean; // pagina bevat een Strava-embed
-  image?: { src: string; alt?: string }; // foto bij delen (og:image), zoals in de data: images/...
+  image?: { src: string; alt: string }; // foto bij delen (og:image), zoals in de data: images/...
 }
-const { title, description, path, hasHero = true, noindex = false, leaflet = false, strava = false, image = HOME_IMAGE } = Astro.props;
-const canonical = new URL(path, Astro.site!.origin + BASE).href;
-const ogImage = new URL(foto(image.src), Astro.site!.origin).href;
-const ogMaat = fotomaat(image.src);
+const { title, description, path, hasHero = true, noindex = false, image = HOME_IMAGE } = Astro.props;
+const volledigeTitel = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
+const canonical = new URL(u(path), Astro.site).href;
+const { width, height } = fotomaat(image.src);
 ---
 <!doctype html>
 <html lang="nl" data-base={BASE}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title}</title>
+  <title>{volledigeTitel}</title>
+  <meta name="description" content={description}>
+  {noindex && <meta name="robots" content="noindex">}
+  <link rel="canonical" href={canonical}>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content={SITE_NAME}>
-  <meta name="description" content={description}>
-  <link rel="canonical" href={canonical}>
-  <meta property="og:title" content={title}>
+  <meta property="og:title" content={volledigeTitel}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
-  <meta property="og:image" content={ogImage}>
-  {ogMaat.width && <meta property="og:image:width" content={String(ogMaat.width)}>}
-  {ogMaat.height && <meta property="og:image:height" content={String(ogMaat.height)}>}
-  {image.alt && <meta property="og:image:alt" content={image.alt}>}
+  <meta property="og:image" content={new URL(foto(image.src), Astro.site).href}>
+  {width && <meta property="og:image:width" content={String(width)}>}
+  {height && <meta property="og:image:height" content={String(height)}>}
+  <meta property="og:image:alt" content={image.alt}>
   <meta name="twitter:card" content="summary_large_image">
-  {noindex && <meta name="robots" content="noindex">}
   <link rel="icon" href={u("favicon.png")} type="image/png">
   <link rel="manifest" href={u("manifest.webmanifest")}>
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={bricolage} as="font" type="font/woff2" crossorigin>
-  {leaflet && <link rel="stylesheet" href={u("vendor/leaflet/leaflet.css")}>}
 </head>
-<body class={hasHero ? "has-hero" : undefined}>
-  <Header />
-
-  <slot />
-
+<body class:list={{ "has-hero": hasHero }}>
+  <a class="skip" href="#inhoud">Naar de inhoud</a>
+  <Header hasHero={hasHero} />
+  <main id="inhoud" tabindex="-1"><slot /></main>
   <Footer />
-
-  <button type="button" class="to-top" id="toTop" aria-label="Terug naar boven" title="Terug naar boven"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-
-  {leaflet && <script is:inline src={u("vendor/leaflet/leaflet.js")}></script>}
-  {strava && <script is:inline async src="https://strava-embeds.com/embed.js"></script>}
+  <NaarBoven />
   <script>
-    import "../scripts/site.js";
+    import "../scripts/site";
   </script>
 </body>
 </html>

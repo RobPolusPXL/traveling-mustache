@@ -1,0 +1,20 @@
+---
+// Gekleurd tekstvak met een label. Extra inhoud (zoals de snorren) komt via de slot tussen het label en de tekst.
+interface Props {
+  soort: "waarschuwing" | "anekdote" | "goud" | "mening";
+  label?: string;
+  titel?: string; // vette eerste regel
+  p?: string[];
+  closing?: string; // vette laatste regel
+  id?: string;
+}
+const LABELS = { waarschuwing: "Waarschuwing", anekdote: "Leuke anekdote", goud: "Gouden tip", mening: "Onze mening" };
+const { soort, label = LABELS[soort], titel, p = [], closing, id } = Astro.props;
+---
+<div class={`kader kader-${soort}`} id={id} role="note">
+  <b>{label}</b>
+  <slot />
+  {titel && <p class="kader-titel">{titel}</p>}
+  {p.map((x) => <p>{x}</p>)}
+  {closing && <p class="kader-slot">{closing}</p>}
+</div>

@@ -1,5 +1,7 @@
 ---
 import Photo from "./Photo.astro";
+import type { Foto } from "../../lib/schema";
+interface Props { g: Foto; sizes?: string }
 const { g, sizes } = Astro.props;
 ---
 <figure><Photo p={g} sizes={sizes} />{g.caption && <figcaption>{g.caption}</figcaption>}</figure>

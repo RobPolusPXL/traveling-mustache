@@ -1,7 +1,5 @@
 // Reis: florida-bahamas-lissabon-februari-2026. Zie data/README.md
-(window.REIS = window.REIS || {})["florida-bahamas-lissabon-februari-2026"] =
-  {
-    "slug": "florida-bahamas-lissabon-februari-2026",
+export default {
     "title": "Van Florida naar de Bahama's en Lissabon",
     "countries": [
       "verenigde-staten",
@@ -326,4 +324,4 @@
         "photos": []
       }
     ]
-  };
+};

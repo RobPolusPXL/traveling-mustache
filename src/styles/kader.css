@@ -1,0 +1,45 @@
+/* Gekleurde tekstvakken: tip, gouden tip, mening, waarschuwing, anekdote en "ter info".
+   Elk soort heeft eigen kleuren, de vorm is overal gelijk. Op gsm is de lijn dunner. */
+.kader { margin: 28px 0 0; padding: 18px 22px; border-radius: 14px; border-left: 4px solid var(--lijn); background: var(--vlak); color: var(--tekst); }
+@media (max-width: 700px) { .kader { border-left-width: 2px; } }
+.kader-waarschuwing { --vlak: #fdecea; --lijn: #c0392b; --kop: #c0392b; --tekst: #5c1a14; }
+.kader-anekdote, .info { --vlak: #e9edf1; --lijn: #2e3237; --kop: #475d73; --tekst: #1c2833; }
+.kader-goud { --vlak: #fbf3d0; --lijn: #d4a017; --kop: #8a6508; --tekst: #3b2c05; }
+.kader-mening { --vlak: #fbe6d4; --lijn: #b4440a; --kop: #8a3306; --tekst: #3a1604; }
+.tips { --vlak: #e2f0ec; --lijn: #0f766e; --kop: #0a4f49; --tekst: #12302c; }
+
+.kader > b, .tips::before { display: block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--kop); margin-bottom: 4px; }
+.kader > p { margin: 0; line-height: 1.55; }
+.kader > p + p { margin-top: 8px; }
+.kader-titel { font-weight: 700; font-size: 18px; }
+.kader > .kader-titel + p { margin-top: 6px; }
+.kader-slot { font-weight: 700; }
+.s-body .kader { margin-bottom: 36px; }
+.warn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0 0; }
+.warn-row .kader { margin: 0; }
+@media (max-width: 760px) { .warn-row { grid-template-columns: 1fr; } }
+
+/* lijst met tips; het label staat hier omdat een lijst alleen <li> mag bevatten */
+.tips { list-style: none; }
+.tips::before { content: "Tip"; }
+.tips li { font-size: 16px; line-height: 1.5; padding: 3px 0; }
+.tips.multi li { list-style: disc; margin-left: 20px; padding-left: 4px; }
+.tips.multi li::marker { color: var(--lijn); }
+.day .tips, .block > .tips { margin-top: 26px; }
+
+/* "ter info" tussen de foto's */
+.info { margin: 26px 0 10px; padding: 20px 24px 8px; }
+.info > b { font-size: 12px; line-height: 1.3; letter-spacing: .09em; }
+.info h2 { font-size: clamp(20px, 2.1vw, 24px); margin-bottom: 10px; }
+.info > p { margin: 0 0 1.1em; line-height: 1.7; }
+
+/* onze mening, met een score in snorren */
+.kader-mening > b { margin-bottom: 8px; }
+.kader-mening > p + p { margin-top: 12px; }
+.snorren { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+.snorren img, .snorren .half { display: block; width: 40px; height: auto; }
+.snorren .leeg { filter: grayscale(1); opacity: .25; }
+.snorren .half { position: relative; }
+.snorren .vol { position: absolute; top: 0; left: 0; clip-path: inset(0 50% 0 0); }
+.snorren span { margin-left: 6px; font-weight: 700; color: var(--kop); font-size: 15px; white-space: nowrap; }
+@media (max-width: 560px) { .snorren { gap: 5px; } .snorren img, .snorren .half { width: 30px; } .snorren span { margin-left: 2px; font-size: 14px; } }

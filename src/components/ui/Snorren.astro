@@ -1,10 +1,16 @@
 ---
 // Score met snorren; een score met .5 krijgt een halve snor.
-import Snor from "./Snor.astro";
+import { u } from "../../lib/util";
+interface Props { score: number }
 const { score } = Astro.props;
+const tekst = `${String(score).replace(".", ",")} van 5`;
+const snor = { src: u("images/logo/snor.webp"), alt: "", width: 40, height: 13 };
 ---
-{[1, 2, 3, 4, 5].map((i) =>
-  i <= score ? <Snor />
-  : i - 0.5 === score ? <i class="half"><Snor cls="leeg" /><Snor cls="vol" /></i>
-  : <Snor cls="leeg" />)}
-<span>{String(score).replace(".", ",")} van 5</span>
+<div class="snorren" role="img" aria-label={`${tekst} snorren`}>
+  {[1, 2, 3, 4, 5].map((i) => {
+    if (i <= score) return <img {...snor}>;
+    if (i - 0.5 === score) return <i class="half"><img {...snor} class="leeg"><img {...snor} class="vol"></i>;
+    return <img {...snor} class="leeg">;
+  })}
+  <span>{tekst}</span>
+</div>

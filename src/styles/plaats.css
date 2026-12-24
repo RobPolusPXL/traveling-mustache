@@ -1,0 +1,29 @@
+/* Plaatspagina. */
+.crumbs { padding-top: 28px; font-size: 15px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; }
+.crumbs a { color: var(--accent-deep); font-weight: 600; text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* titel bovenaan als er geen openingsfoto is */
+.s-head { padding-top: 24px; max-width: 880px; }
+.s-head h1 { font-size: clamp(38px, 5.6vw, 72px); font-weight: 800; letter-spacing: -.03em; line-height: 1; margin-top: 14px; }
+.s-lead { font-size: clamp(20px, 2.2vw, 24px); line-height: 1.55; color: var(--ink); font-weight: 500; margin: 26px 0 0; max-width: 34em; }
+.concept-note { background: #fff6e0; color: #6b5316; font-size: 15px; padding: 12px 16px; margin: 28px 0 0; border-radius: 10px; }
+
+.s-body { margin: 8px 0 30px; }
+.s-body h2 { font-size: clamp(22px, 2.4vw, 28px); margin: 28px 0 12px; }
+.s-body p { margin: 0 0 1.1em; line-height: 1.7; }
+.hot { font-weight: 800; color: #c62828; text-decoration: underline; text-underline-offset: 3px; } /* **nadruk** in de tekst */
+
+.s-practical { margin: 44px 0 8px; }
+.s-practical h2 { font-size: clamp(22px, 2.4vw, 28px); margin: 0 0 16px; }
+
+/* verder lezen */
+.s-more { margin-top: 96px; padding-top: 40px; border-top: 1px solid var(--line); }
+.s-more h2 { font-size: 28px; margin-bottom: 24px; }
+.s-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.s-nav a { display: block; text-decoration: none; padding: 22px 24px; border-radius: var(--radius); background: var(--sand); }
+.s-nav a:hover { background: var(--sand-deep); }
+.s-nav a.next { text-align: right; grid-column: 2; }
+.s-nav small { display: block; color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+.s-nav b { font: 700 22px/1.2 var(--display); color: var(--ink); }
+@media (max-width: 560px) { .s-nav { grid-template-columns: 1fr; } .s-nav a.next { grid-column: 1; } }

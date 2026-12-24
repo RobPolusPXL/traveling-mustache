@@ -1,21 +1,26 @@
 ---
-import { FACT_ICONS } from "../../lib/icons.js";
-import { tzText } from "../../lib/tz.js";
+// Strook met kerngegevens onder de openingsfoto. De tijdzone wordt in de browser opnieuw berekend (scripts/tijdzone.ts).
+import { FACT_ICONS } from "../../lib/icons";
+import { tijdzone } from "../../lib/tz";
+import type { LandData } from "../../lib/schema";
+interface Props { facts: LandData["facts"] }
 const { facts } = Astro.props;
 ---
 <div class="wrap">
   <div class="facts-strip">
     {facts.map((f) => {
-      const [tijd, verschil] = f.tz ? tzText(f.tz).split("\n") : [];
-      const regels = f.tz ? [] : f.v.split("\n");
+      const tijd = f.tz && tijdzone(f.tz);
       return (
         <div>
-          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={FACT_ICONS[f.icon] || ""} />
-          <span data-tz={f.tz}><b>{f.label}</b>{f.tz
-            ? <Fragment>{tijd}<small>{verschil}</small></Fragment>
-            : regels.map((regel, i) => <Fragment>{i !== 0 && <br />}{regel}</Fragment>)}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={FACT_ICONS[f.icon]} />
+          {tijd
+            ? <span data-tz={f.tz}><b>{f.label}</b><span data-gmt>{tijd.gmt}</span><small>{tijd.verschil}</small></span>
+            : <span><b>{f.label}</b><span class="regels">{f.v}</span></span>}
         </div>
       );
     })}
   </div>
 </div>
+<script>
+  import "../../scripts/tijdzone";
+</script>

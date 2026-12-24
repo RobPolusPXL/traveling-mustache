@@ -1,5 +1,5 @@
 ---
-// Inhoud van een landpagina (zonder <article>).
+// Inhoud van een landpagina.
 import Hero from "../ui/Hero.astro";
 import Section from "../ui/Section.astro";
 import PlaceCard from "../ui/PlaceCard.astro";
@@ -10,34 +10,28 @@ import FactsStrip from "./FactsStrip.astro";
 import PodcastKaart from "./PodcastKaart.astro";
 import Plist from "./Plist.astro";
 import GetThere from "./GetThere.astro";
-import { trips } from "../../lib/data.js";
-import { SIZES } from "../../lib/sizes.js";
-import { topPlaces, countryMapPins } from "../../lib/places.js";
-import { cpath, tpath, excerpt } from "../../lib/util.js";
+import LandKaart from "./LandKaart.astro";
+import { trips, type AfgewerktLand } from "../../lib/data";
+import { SIZES } from "../../lib/sizes";
+import { excerpt, kaartRaster } from "../../lib/util";
 
+interface Props { c: AfgewerktLand }
 const { c } = Astro.props;
-const top = topPlaces(c);
-const rest = (c.activities || []).filter((a) => !(a.photos && a.photos.length));
-const metKaart = !!countryMapPins(c);
-const aantal = metKaart ? "2map" : top.length > 3 ? "many" : top.length;
-const eigenReizen = trips.filter((t) => t.countries.includes(c.slug));
 
-// Praktische info: gegroepeerd als er groepen zijn, anders als losse feitjes
-const groepen = [];
-for (const f of c.practical || []) {
-  const naam = f.group || "Overig";
-  let g = groepen.find((x) => x.naam === naam);
-  if (!g) groepen.push((g = { naam, items: [] }));
-  g.items.push(f);
-}
-const heeftGroepen = (c.practical || []).some((f) => f.group);
+// plaatsen in een stad staan op de pagina van die stad
+const top = c.places.filter((p) => !p.in);
+// kleine kaart: enkel bij precies twee plaatsen met een pin
+const pins = top.flatMap((p) => (p.pin ? [{ t: p.t, pin: p.pin, href: p.href }] : []));
+const metKaart = top.length === 2 && pins.length === 2;
+const eigenReizen = trips.filter((t) => t.countries.includes(c));
+const praktisch = Map.groupBy(c.practical, (f) => f.group);
 ---
 <section class:list={["hero", "short", { "has-podcast": c.podcast }]}>
-  <Hero src={c.cover.src} alt={c.cover.alt} label="Bestemming" title={c.name} text={c.tagline} />
-  <PodcastKaart p={c.podcast} />
+  <Hero photo={c.cover} label="Bestemming" title={c.name} text={c.tagline} />
+  {c.podcast && <PodcastKaart p={c.podcast} />}
 </section>
-{c.facts && c.facts.length > 0 && <FactsStrip facts={c.facts} />}
-<PodcastKaart p={c.podcast} mob />
+{c.facts.length > 0 && <FactsStrip facts={c.facts} />}
+{c.podcast && <PodcastKaart p={c.podcast} mob />}
 <div class="wrap">
   <div class="c-body">
     <div><p class="intro">{c.intro}</p></div>
@@ -45,7 +39,7 @@ const heeftGroepen = (c.practical || []).some((f) => f.group);
       <aside class="fact-card">
         <h2>Onze reizen hier</h2>
         <dl>
-          {eigenReizen.map((t) => <div><dt><a href={tpath(t)}>{t.period}</a></dt><dd>{t.nights} nachten</dd></div>)}
+          {eigenReizen.map((t) => <div><dt><a href={t.href}>{t.period}</a></dt><dd>{t.nights} nachten</dd></div>)}
         </dl>
       </aside>
     )}
@@ -53,38 +47,36 @@ const heeftGroepen = (c.practical || []).some((f) => f.group);
 
   {top.length > 0 && (
     <Section title="Dingen die we deden">
-      <div class="places" data-n={aantal}>
-        {top.map((a) => <PlaceCard href={`${cpath(c)}${a.slug}/`} photo={a.photos[0]} title={a.t} text={a.text && excerpt(a.text, 90)} />)}
-        {metKaart && <div class="place-map" id="countryMap" aria-hidden="true"></div>}
+      <div class="places" data-n={metKaart ? "2map" : kaartRaster(top.length)}>
+        {top.map((p) => <PlaceCard href={p.href} photo={p.photos[0]} title={p.t} text={p.text && excerpt(p.text, 90)} />)}
+        {metKaart && <LandKaart iso={c.iso} pins={pins} />}
       </div>
-      {rest.length > 0 && (
+      {c.rest.length > 0 && (
         <div class="also">
           <h3>Ook gedaan</h3>
-          <ul>{rest.map((a) => <li><span class:list={["chip", { concept: a.ok === false }]}>{a.t}</span></li>)}</ul>
+          <ul>{c.rest.map((a) => <li><span class:list={["chip", { concept: !a.ok }]}>{a.t}</span></li>)}</ul>
         </div>
       )}
     </Section>
   )}
 
-  {c.getThere && c.getThere.length > 0 && (
-    <Section title="Er geraken anno 2026" sub="Rechtstreekse vluchten, stand oktober 2026.">
-      <GetThere items={c.getThere} />
+  {c.getThere && (
+    <Section title={`Er geraken anno ${c.getThere.stand.slice(-4)}`} sub={`Rechtstreekse vluchten, stand ${c.getThere.stand}.`}>
+      <GetThere items={c.getThere.from} />
     </Section>
   )}
 
-  {c.weetjes && c.weetjes.length > 0 && <Section title="Wist je dat?"><Facts items={c.weetjes} /></Section>}
+  {c.weetjes.length > 0 && <Section title="Wist je dat?"><Facts items={c.weetjes} /></Section>}
 
-  {c.tips && c.tips.length > 0 && <section class="block"><Tips items={c.tips} /></section>}
+  {c.tips.length > 0 && <section class="block"><Tips items={c.tips} /></section>}
 
-  {c.practical && c.practical.length > 0 && (
+  {praktisch.size > 0 && (
     <Section title="Praktisch">
-      {heeftGroepen
-        ? <div class="pgroups">{groepen.map((g) => <div class="pgroup"><h3>{g.naam}</h3><Plist items={g.items} /></div>)}</div>
-        : <Facts items={c.practical} />}
+      <div class="pgroups">{[...praktisch].map(([naam, items]) => <div class="pgroup"><h3>{naam}</h3><Plist items={items} /></div>)}</div>
     </Section>
   )}
 
-  {c.gallery && c.gallery.length > 0 && (
+  {c.gallery.length > 0 && (
     <Section title="Meer foto's"><div class="gallery">{c.gallery.map((g) => <Figure g={g} sizes={SIZES.half} />)}</div></Section>
   )}
 </div>

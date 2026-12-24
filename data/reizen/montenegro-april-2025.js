@@ -1,7 +1,5 @@
 // Reis: montenegro-april-2025. Zie data/README.md
-(window.REIS = window.REIS || {})["montenegro-april-2025"] =
-  {
-  "slug": "montenegro-april-2025",
+export default {
   "title": "Acht nachten Montenegro: van Durmitor naar de Baai van Kotor",
   "countries": [
     "montenegro"
@@ -408,4 +406,4 @@
       }
     }
   ]
-  };
+};

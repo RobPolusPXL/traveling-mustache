@@ -1,0 +1,53 @@
+/* Fotokaarten van landen, reizen en plaatsen, in een raster (.places) of een rij met pijltjes (.cont-wrap). */
+.photo { background: var(--mist); position: relative; overflow: hidden; border-radius: 14px; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo.empty { background: linear-gradient(135deg, var(--mist), var(--mist-soft)); }
+.photo.empty::after { content: "foto volgt"; position: absolute; inset: 0; display: grid; place-items: center; color: #9db0ab; font-weight: 600; font-size: 15px; }
+
+.place { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 3 / 4; border-radius: var(--radius); overflow: hidden; text-decoration: none; color: #fff; padding: 24px; }
+.place::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(10,18,17,.86) 0%, rgba(10,18,17,.55) 38%, rgba(10,18,17,0) 68%); pointer-events: none; }
+.place .photo { position: absolute; inset: 0; border-radius: 0; }
+.place .photo img { transition: transform .6s ease; }
+.place:hover .photo img { transform: scale(1.05); }
+.place .label, .place h3, .place p { position: relative; z-index: 2; }
+.place .label { display: block; margin: 0 0 8px; color: rgba(255,255,255,.85); }
+.place h3 { font-size: 26px; line-height: 1.1; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.place p { margin: 10px 0 0; color: rgba(255,255,255,.9); font-size: 16px; line-height: 1.45; }
+.dest-flag { position: absolute; z-index: 2; left: 16px; top: 16px; width: 34px; height: 25px; object-fit: cover; border-radius: 4px; opacity: .25; transition: opacity .3s ease; }
+.place:hover .dest-flag { opacity: .5; }
+
+/* raster met genummerde plaatsen; data-n is het aantal kaarten (zie kaartRaster in lib/util.ts) */
+.places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 24px; counter-reset: p; }
+.places .place { counter-increment: p; }
+.places .photo::before { content: counter(p); position: absolute; z-index: 2; left: 16px; top: 16px; width: 34px; height: 34px; display: grid; place-items: center; background: #fff; color: var(--ink); font: 800 16px/1 var(--display); border-radius: 50%; }
+.places[data-n="1"], .places[data-n="many"] { display: flex; flex-wrap: wrap; justify-content: center; }
+.places[data-n="1"] .place, .places[data-n="many"] .place { flex: 0 0 calc((100% - 48px) / 3); }
+.places[data-n="2"] { grid-template-columns: repeat(2, 1fr); }
+.places[data-n="2"] .place { aspect-ratio: 4 / 3; }
+.city-places { margin: 36px 0 12px; }
+@media (max-width: 960px) { .places[data-n] { display: grid; grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .places[data-n] { grid-template-columns: 1fr; } .places[data-n="2"] .place { aspect-ratio: 3 / 4; } }
+
+/* rij met pijltjes */
+.cont-wrap { position: relative; }
+.cont-track { display: flex; gap: 18px; overflow-x: auto; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.cont-track::-webkit-scrollbar { display: none; }
+.cont-track .place { flex: 0 0 calc((100% - 36px) / 3); scroll-snap-align: start; }
+.cont-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 6px 22px rgba(0,0,0,.22); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .2s ease, background .2s ease; }
+.cont-btn[hidden] { display: none; }
+.cont-btn:hover { transform: translateY(-50%) scale(1.08); background: var(--sand); }
+.cont-btn svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cont-btn.prev { left: -14px; }
+.cont-btn.next { right: -14px; }
+@media (max-width: 900px) { .cont-track .place { flex-basis: calc((100% - 18px) / 2); } }
+@media (max-width: 640px) { .cont-track .place { flex-basis: 84%; } .cont-btn { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cont-track { scroll-behavior: auto; } }
+
+/* homepage */
+.block-head { padding: 88px 0 28px; }
+.block-head h2 { font-size: clamp(32px, 4.6vw, 54px); }
+.block-head p { margin: 14px 0 0; color: var(--muted); max-width: 52ch; }
+.cont + .cont { margin-top: 34px; }
+.cont-kop { margin: 0 0 14px; font: 700 22px/1.2 var(--display); }
+.soon-list { padding: 64px 0 120px; }
+.soon-list h3 { font-size: clamp(22px, 2.4vw, 28px); margin-bottom: 20px; }

@@ -1,7 +1,8 @@
 ---
-const { title, sub, cls } = Astro.props;
+interface Props { title: string; sub?: string }
+const { title, sub } = Astro.props;
 ---
-<section class={cls ? `block ${cls}` : "block"}>
+<section class="block">
   <h2>{title}</h2>
   {sub && <p class="sub">{sub}</p>}
   <slot />

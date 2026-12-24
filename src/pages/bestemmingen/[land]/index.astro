@@ -1,22 +1,19 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import { countries, countryBySlug } from "../../../lib/data.js";
 import CountryPage from "../../../components/country/CountryPage.astro";
 import CountrySoon from "../../../components/country/CountrySoon.astro";
-import { countryMapPins } from "../../../lib/places.js";
-import { excerpt } from "../../../lib/util.js";
-import { SITE_NAME } from "../../../config.js";
+import { countries, destinations } from "../../../lib/data";
+import { excerpt } from "../../../lib/util";
 
 export function getStaticPaths() {
   return countries.map((c) => ({ params: { land: c.slug } }));
 }
 
-const c = countryBySlug(Astro.params.land)!;
-const mapPins = c.done ? countryMapPins(c) : null;
-const description = c.done ? c.tagline || excerpt(c.intro || "", 155) : c.name + ": deze pagina volgt binnenkort.";
-const json = mapPins ? JSON.stringify({ iso: c.iso, pins: mapPins }).replace(/</g, "\\u003c") : "";
+const { land } = Astro.params;
+const c = destinations.find((x) => x.slug === land);
+const path = `bestemmingen/${land}/`;
+const { name } = countries.find((x) => x.slug === land)!;
 ---
-<Base title={`${c.name} · ${SITE_NAME}`} description={description} path={`bestemmingen/${c.slug}/`} hasHero={!!c.done} noindex={!c.done} leaflet={!!mapPins} image={c.done ? c.cover : undefined}>
-  <article id="country">{c.done ? <CountryPage c={c} /> : <CountrySoon c={c} />}</article>
-  {mapPins && <script type="application/json" id="country-map-data" set:html={json} />}
-</Base>
+{c
+  ? <Base title={name} description={c.tagline ?? excerpt(c.intro, 155)} path={path} image={c.cover}><article id="country"><CountryPage c={c} /></article></Base>
+  : <Base title={name} description={`${name}: deze pagina volgt binnenkort.`} path={path} hasHero={false} noindex><CountrySoon name={name} /></Base>}

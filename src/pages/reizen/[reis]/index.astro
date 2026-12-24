@@ -1,9 +1,8 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import { trips } from "../../../lib/data.js";
 import TripPage from "../../../components/trip/TripPage.astro";
-import { excerpt } from "../../../lib/util.js";
-import { SITE_NAME } from "../../../config.js";
+import { trips } from "../../../lib/data";
+import { excerpt } from "../../../lib/util";
 
 export function getStaticPaths() {
   return trips.map((t) => ({ params: { reis: t.slug } }));
@@ -11,6 +10,6 @@ export function getStaticPaths() {
 
 const t = trips.find((x) => x.slug === Astro.params.reis)!;
 ---
-<Base title={`${t.title} · ${SITE_NAME}`} description={t.tagline || excerpt(t.intro, 155)} path={`reizen/${t.slug}/`} image={t.cover}>
+<Base title={t.title} description={t.tagline ?? excerpt(t.intro, 155)} path={`reizen/${t.slug}/`} image={t.cover}>
   <article id="trip"><TripPage t={t} /></article>
 </Base>

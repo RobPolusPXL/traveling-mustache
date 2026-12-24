@@ -1,0 +1,10 @@
+---
+// Wereldkaart met de bezochte landen; de kaart zelf wordt pas geladen als ze bijna in beeld komt.
+import { wereldkaart } from "../lib/home";
+import { jsonVoorHtml } from "../lib/util";
+---
+<div id="map" role="region" aria-label="Wereldkaart met bezochte landen"></div>
+<script type="application/json" id="map-data" is:inline set:html={jsonVoorHtml(wereldkaart)} />
+<script>
+  import "../scripts/home-map";
+</script>

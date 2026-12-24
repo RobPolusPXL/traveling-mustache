@@ -1,0 +1,16 @@
+/* Wereldkaart op de homepage en de kleine kaart op een landpagina. */
+.map-wrap { padding-bottom: 24px; }
+#map { isolation: isolate; height: min(62vh, 580px); border-radius: 24px; overflow: hidden; background: var(--sand); }
+.place-map { isolation: isolate; aspect-ratio: 3 / 4; border-radius: var(--radius); overflow: hidden; border: 2px solid #2f7d5b; background: var(--sand); }
+@media (max-width: 960px) { .place-map { display: none; } }
+.place-map.leaflet-container, #map.leaflet-container { font-family: var(--body); background: var(--sand); }
+#map .leaflet-interactive { cursor: pointer; outline: none; }
+#map .leaflet-control-zoom a { color: var(--ink); }
+
+.num-pin span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--ink); font: 700 15px/1 var(--body); box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.park-pin { width: 22px; height: 22px; display: inline-grid; place-items: center; cursor: pointer; }
+.park-pin svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); transition: stroke .15s; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 2px rgba(255,255,255,.9)); }
+.park-pin:hover svg { stroke: var(--accent-deep); }
+.map-legend { background: rgba(255,255,255,.92); padding: 3px 10px 3px 4px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.map-legend .park-pin { cursor: default; }
+.map-legend .park-pin svg { stroke: var(--accent); filter: none; }

@@ -1,15 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import Arrow from "../components/ui/Arrow.astro";
-import { countries } from "../lib/data.js";
-import { byName } from "../lib/groups.js";
-import { u, cpath } from "../lib/util.js";
-import { SITE_NAME } from "../config.js";
-
-const bestemmingen = countries.filter((c) => c.done).sort(byName);
+import { destinations } from "../lib/data";
+import { u } from "../lib/util";
 ---
-<Base title={`Pagina niet gevonden · ${SITE_NAME}`} description="Deze pagina bestaat niet." path="404.html" hasHero={false} noindex>
-  <main class="wrap">
+<Base title="Pagina niet gevonden" description="Deze pagina bestaat niet." path="404.html" hasHero={false} noindex>
+  <div class="wrap">
     <div class="s-head">
       <span class="label">Fout 404</span>
       <h1>Pagina niet gevonden</h1>
@@ -17,8 +13,8 @@ const bestemmingen = countries.filter((c) => c.done).sort(byName);
     </div>
     <div class="also">
       <h3>Bestemmingen</h3>
-      <ul>{bestemmingen.map((c) => <li><a class="chip" href={cpath(c)}>{c.name}</a></li>)}</ul>
+      <ul>{destinations.map((c) => <li><a class="chip" href={c.href}>{c.name}</a></li>)}</ul>
     </div>
-    <div class="s-more"><a class="back" href={u("")}><Arrow /> Naar de homepage</a></div>
-  </main>
+    <div class="s-more"><a class="back" href={u()}><Arrow /> Naar de homepage</a></div>
+  </div>
 </Base>

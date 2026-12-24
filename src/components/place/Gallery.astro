@@ -1,45 +1,51 @@
 ---
 // Fotogalerij met tekstblokken, video's, een Strava-embed en een iframe tussen de foto's.
 import Photo from "../ui/Photo.astro";
-import { foto, rich } from "../../lib/util.js";
-import { LINK_ICONS } from "../../lib/icons.js";
-import { fotomaat } from "../../lib/fotomaat.js";
-import { galerijSizes } from "../../lib/sizes.js";
+import { foto, rich } from "../../lib/util";
+import { LINK_ICONS } from "../../lib/icons";
+import { fotomaat } from "../../lib/fotomaat";
+import { galerijSizes } from "../../lib/sizes";
+import type { GalerijItem } from "../../lib/schema";
 
+interface Props { items: GalerijItem[]; embed?: string; frame?: string }
 const { items, embed, frame } = Astro.props;
-const klassen = (x) => ({ [`sp${x.span}`]: x.span, tall: x.tall, ctr: x.center, fill: x.fill, nat: x.nat });
-// "Ter info: ..." wordt een grijs infoblok
-const infoTitel = (h) => { const m = h.match(/^Ter info: (.*)$/); return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1) : null; };
+const klassen = (x: GalerijItem) => [x.span && `sp${x.span}`, { tall: x.tall, ctr: x.center, fill: x.fill, nat: x.nat }];
+// een kop als "Ter info: ..." maakt van het tekstblok een grijs infoblok
+const infoTitel = (h: string) => h.match(/^Ter info: (.*)$/)?.[1].replace(/^./, (l) => l.toUpperCase());
 ---
 <div class="d-photos hike-gal">
   {items.map((x) => {
-    const info = x.section && infoTitel(x.section.h);
-    if (x.section) return (
-      <div class:list={["gal-text", { info }]}>
-        {info && <span class="info-label">Ter info</span>}
-        <h2>
-          {info || x.section.h}
-          {x.section.links && (
-            <Fragment>{" "}<span class="gal-links">
-              {x.section.links.map((l) => <a class={`gal-link ${l.type}`} href={l.href} rel="noopener" target="_blank" aria-label={l.label} title={l.label} set:html={LINK_ICONS[l.type] || ""} />)}
-            </span></Fragment>
-          )}
-        </h2>
-        {x.section.p.map((p) => <p set:html={rich(p)} />)}
-      </div>
-    );
+    if (x.section) {
+      const { h, p, links } = x.section;
+      const info = infoTitel(h);
+      return (
+        <div class:list={["gal-text", { "kader info": info }]}>
+          {info && <b>Ter info</b>}
+          <h2>
+            {info ?? h}
+            {links.length > 0 && (
+              <Fragment>{" "}<span class="gal-links">
+                {links.map((l) => <a class="gal-link" href={l.href} rel="noopener" target="_blank" aria-label={l.label} title={l.label} set:html={LINK_ICONS[l.type]} />)}
+              </span></Fragment>
+            )}
+          </h2>
+          {p.map((t) => <p set:html={rich(t)} />)}
+        </div>
+      );
+    }
     if (x.video) return (
       <figure class:list={["video-cell", klassen(x)]}>
-        <video controls playsinline preload="metadata" poster={foto(x.poster)} {...fotomaat(x.poster)} aria-label={x.alt}><source src={foto(x.video)} type="video/mp4"></video>
+        <video controls playsinline preload="metadata" poster={x.poster && foto(x.poster)} {...(x.poster && fotomaat(x.poster))} aria-label={x.alt}><source src={foto(x.video)} type="video/mp4"></video>
       </figure>
     );
-    if (x.frame) return <figure class="frame-cell sp6"><Fragment set:html={frame || ""} /></figure>;
-    if (x.embed) return <figure class:list={["strava-cell", klassen(x)]}><Fragment set:html={embed || ""} /></figure>;
+    if (x.frame) return <figure class="frame-cell sp6" set:html={frame} />;
+    if (x.embed) return <figure class:list={["strava-cell", klassen(x)]} set:html={embed} />;
     return (
-      <figure class:list={[klassen(x)]}>
-        <Photo p={x} sizes={galerijSizes(x)} />
+      <figure class:list={klassen(x)}>
+        <Photo p={{ src: x.src!, alt: x.alt }} sizes={galerijSizes(x)} />
         {x.caption && <figcaption>{x.href ? <a href={x.href} rel="noopener" target="_blank">{x.caption}</a> : x.caption}</figcaption>}
       </figure>
     );
   })}
 </div>
+{embed && <script is:inline async src="https://strava-embeds.com/embed.js"></script>}

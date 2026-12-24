@@ -1,3 +1,2 @@
 // Bestemming: italie. Zie data/README.md
-(window.LAND = window.LAND || {})["italie"] =
-  { slug: "italie", iso: "380", name: "Italië", done: false, pin: [42.5, 12.5] };
+export default { iso: "380", werelddeel: "Europa", name: "Italië", done: false, pin: [42.5, 12.5] };
