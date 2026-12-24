@@ -1,13 +1,13 @@
-import { PHOTO_BASE } from "../config";
+import { fotoBasis } from "./fotorepos.js";
 
 export const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
 // pad binnen de site, rekening houdend met de basis (bv. /traveling-mustache/)
 export function u(pad = "") { return BASE + pad; }
 
-// Grote foto's staan in de aparte fotorepo; logo, vlaggen en home blijven lokaal.
+// Grote foto's staan in een aparte fotorepo; logo, vlaggen en home blijven lokaal (public/images).
 export function foto(src: string) {
-  return /^images\/(logo|flags|home)\//.test(src) ? u(src) : PHOTO_BASE + src;
+  return /^images\/(logo|flags|home)\//.test(src) ? u(src) : fotoBasis(src) + src;
 }
 
 export function slugify(t: string) {
