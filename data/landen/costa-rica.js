@@ -105,21 +105,32 @@ export default {
       hero: { src: "images/costa-rica/kust-vanaf-de-boot.webp", alt: "De kust van Manuel Antonio vanaf de boot" },
       body: [
         { h: "Van Antarctica naar Costa Rica", p: [
-          "Bultruggen zwemmen elk jaar vanuit de wateren rond Antarctica naar het warme water voor de kust van Costa Rica om te paren en hun jongen te krijgen. Bij Manuel Antonio en Quepos zie je ze vooral van midden juli tot eind oktober. Een tweede groep komt van december tot maart uit het noorden.",
-          "Wij gingen op 7 september met de boot de zee op en kregen er een te zien.",
+          "Bultruggen zwemmen elk jaar van de wateren rond Antarctica naar het warme water voor de kust van Costa Rica om te paren en hun jongen te krijgen. Dat is een tocht van zo'n 8.300 kilometer, een van de langste van alle zoogdieren. Bij Manuel Antonio en Quepos zie je ze vooral van midden juli tot eind oktober.",
+          "Een tweede groep komt van december tot maart uit het noorden, vanaf de kust van Noord-Amerika. Omdat er twee groepen langskomen, duurt het walvisseizoen hier langer dan bijna overal elders.",
+          "Een volwassen bultrug is ongeveer 15 meter lang en kan tot 40 ton wegen. Toch springt hij soms helemaal uit het water. Wij gingen op 7 september met de boot de zee op en kregen er een te zien.",
         ] },
       ],
       gallery: [
-        { section: { h: "Daar is er een", p: ["Eerst zie je niets dan water, en dan komt er ineens een donkere rug met een kleine vin boven."] } },
+        { section: { h: "Daar is er een", p: [
+          "Eerst zie je niets dan water, en dan komt er ineens een donkere rug met een kleine vin boven. Een walvis moet naar boven om te ademen, dus je zoekt eigenlijk naar een wolkje water boven de golven.",
+          "De boten moeten zich aan regels houden. Ze blijven op afstand, varen de dieren niet achterna en liggen nooit met te veel tegelijk bij dezelfde walvis.",
+        ] } },
         { src: "images/costa-rica/walvis-boven-water.webp", alt: "De rug van een walvis boven water", span: 6 },
-        { section: { h: "De kust vanaf het water", p: ["Vanaf de boot zie je de groene landtongen en de rotseilandjes die je in het park van bovenaf bekijkt."] } },
+        { section: { h: "De kust vanaf het water", p: [
+          "Vanaf de boot zie je de groene landtongen en de rotseilandjes die je in het park van bovenaf bekijkt. Op de rotsen zitten zeevogels.",
+        ] } },
         { src: "images/costa-rica/kust-vanaf-de-boot.webp", alt: "Een groene landtong vanaf de boot" },
         { src: "images/costa-rica/klif-vanaf-de-boot.webp", alt: "Een rotseiland voor de kust" },
+      ],
+      practical: [
+        { label: "Vertrek", t: "Vanuit Quepos, vlak bij Manuel Antonio." },
+        { label: "Seizoen", t: "Midden juli tot eind oktober, en opnieuw van december tot maart." },
+        { label: "Meer kans", t: "Uvita, verder naar het zuiden. Daar ligt Nationaal Park Marino Ballena, met een zandbank in de vorm van een walvisstaart die bij laagwater boven komt." },
       ],
       tips: [
         "Augustus en september zijn de beste maanden om hier walvissen te zien.",
         "Een walvis zien is nooit zeker. Vraag vooraf wat er gebeurt als je er geen ziet.",
-        "Nog meer kans heb je verder naar het zuiden, bij Uvita.",
+        "Neem zonnecrème en een petje mee, en iets tegen zeeziekte als je daar last van hebt.",
       ],
     },
     {
@@ -132,39 +143,60 @@ export default {
       hero: { src: "images/costa-rica/nevelwoud-rode-brug.webp", alt: "De rode hangbrug tussen de boomkruinen van het nevelwoud" },
       body: [
         { h: "Een bos in de wolken", p: [
-          "Het Monteverde Cloud Forest Reserve ligt op zo'n 1.550 meter hoogte, een kwartier rijden van Santa Elena. Het reservaat begon in 1972 en ligt op de waterscheiding: aan de ene kant stroomt het water naar de Stille Oceaan, aan de andere naar de Caraïbische Zee. De wolken blijven er in de bomen hangen, en alles is begroeid met mos en varens.",
-          "Je wandelt er langs een rode hangbrug van 100 meter, een waterval en het uitkijkpunt La Ventana. Wij begonnen rond acht uur en liepen er tot de middag rond.",
+          "Het Monteverde Cloud Forest Reserve ligt op zo'n 1.550 meter hoogte, een kwartier rijden van Santa Elena. Het ligt op de waterscheiding: aan de ene kant stroomt het water naar de Stille Oceaan, aan de andere naar de Caraïbische Zee. De wolken blijven er in de bomen hangen, en alles is begroeid met mos, varens en orchideeën.",
+          "In het bos leeft ook de quetzal, een groene vogel met een lange staart. Hij is een van de redenen waarom vogelliefhebbers naar hier komen, maar tussen de bladeren zie je hem amper.",
+          "Wij begonnen rond acht uur en liepen er tot de middag rond.",
+        ] },
+        { h: "Gered door quakers en een student", p: [
+          "Monteverde begon met 41 quakers uit Alabama. Zij wilden in vrede leven en kozen in 1951 voor Costa Rica, dat net zijn leger had afgeschaft. Ze begonnen er een boerendorp, en lieten een derde van hun grond als bos staan om hun water te beschermen.",
+          "In 1972 kwam de jonge bioloog George Powell langs. Hij zag hoe het bos werd ingenomen door kolonisten en hoe er overal gejaagd werd. Samen met Wilford Guindon, een van de quakers, richtte hij het reservaat op. Het begon met 328 hectare en is nu meer dan 10.000 hectare groot. Er komen zo'n 70.000 bezoekers per jaar.",
+          "Voor de gouden pad kwam de bescherming te laat. Dat feloranje padje leefde alleen hier, en is uitgestorven.",
         ] },
         { h: "Wat kost het?", p: [
           "Wij betaalden in september 2025 €38 voor ons tweeën. Sindsdien zijn de paden ingedeeld in drie circuits met elk een eigen ticket. Kijk vooraf welk circuit langs de plekken komt die je wil zien.",
         ] },
       ],
       gallery: [
-        { section: { h: "De rode hangbrug", p: ["De brug hangt tussen de boomkruinen. Je kijkt er van bovenaf op het bos, waar je anders tussen de stammen loopt."] } },
+        { section: { h: "De rode hangbrug", p: [
+          "De brug is 100 meter lang en hangt tussen de boomkruinen. Je kijkt er van bovenaf op het bos, waar je anders tussen de stammen loopt. Op de takken naast je groeien weer andere planten: een boom in een nevelwoud is een tuin op zich.",
+        ] } },
         { src: "images/costa-rica/nevelwoud-plattegrond.webp", alt: "Het plan met de wandelpaden van het reservaat" },
         { src: "images/costa-rica/nevelwoud-hangbrug-zon.webp", alt: "De hangbrug wanneer de zon doorkomt" },
         { src: "images/costa-rica/nevelwoud-brug-in-de-mist.webp", alt: "De brug tussen de boomkruinen", span: 6 },
-        { section: { h: "Onder de bomen", p: ["Vlak langs het pad was een neusbeer druk aan het graven."] } },
+        { section: { h: "Onder de bomen", p: [
+          "Vlak langs het pad was een neusbeer druk aan het graven. Dat is een familielid van de wasbeer, met een lange snuit waarmee hij insecten en wormen uit de grond haalt.",
+          "De paden zijn goed aangelegd, met roosters en trappen op de natte stukken. Op het einde kwamen we langs een waterval.",
+        ] } },
         { video: "images/costa-rica/nevelwoud-neusbeer-video.mp4", poster: "images/costa-rica/nevelwoud-neusbeer-video.webp", alt: "Een neusbeer graaft naar eten langs het pad", span: 2, tall: true },
         { src: "images/costa-rica/nevelwoud-pad.webp", alt: "Het pad door het nevelwoud", span: 2, tall: true },
         { src: "images/costa-rica/nevelwoud-rode-brug-staand.webp", alt: "Over de rode hangbrug", span: 2, tall: true },
-        { src: "images/costa-rica/nevelwoud-tunnel-van-groen.webp", alt: "Het pad als een tunnel van groen" },
-        { src: "images/costa-rica/nevelwoud-houten-brug.webp", alt: "Een kleine brug in het bos" },
+{ src: "images/costa-rica/nevelwoud-waterval.webp", alt: "De waterval in het nevelwoud", span: 2, tall: true },
+        { src: "images/costa-rica/nevelwoud-tunnel-van-groen.webp", alt: "Het pad als een tunnel van groen", span: 4, fill: true },
         { src: "images/costa-rica/nevelwoud-vogel.webp", alt: "Een grote vogel op een tak" },
-        { src: "images/costa-rica/nevelwoud-splitsing.webp", alt: "Wegwijzers bij een splitsing van de paden" },
-        { section: { h: "La Ventana", p: ["La Ventana betekent het venster. Bij helder weer kijk je hier over de bergen. Bij ons hingen er wolken, maar het uitzicht was er wel."] } },
+        { src: "images/costa-rica/nevelwoud-houten-brug.webp", alt: "Een kleine brug in het bos" },
+        { section: { h: "La Ventana", p: [
+          "La Ventana betekent het venster. Het uitkijkpunt ligt op de waterscheiding, en bij helder weer kijk je er ver over de bergen. Bij ons hingen er wolken, maar het uitzicht was er wel.",
+        ] } },
         { src: "images/costa-rica/nevelwoud-la-ventana.webp", alt: "Uitzicht over de beboste bergen vanaf La Ventana" },
         { src: "images/costa-rica/nevelwoud-la-ventana-bloemen.webp", alt: "Bloemen en wolken bij La Ventana" },
-        { section: { h: "De waterval en de kolibries", p: ["Op het einde kwamen we langs de waterval, en daarna bij de voederplaatsen voor kolibries. Ze vliegen vlak langs je hoofd en blijven net lang genoeg stilzitten voor een foto."] } },
-        { src: "images/costa-rica/nevelwoud-waterval.webp", alt: "De waterval in het nevelwoud", span: 2, tall: true },
-        { src: "images/costa-rica/kolibrie-aan-het-drinken.webp", alt: "Een kolibrie drinkt bij de voederplaats", span: 4, fill: true },
+        { section: { h: "De kolibries", p: [
+          "Bij de ingang hangen voederplaatsen voor kolibries. Ze vliegen vlak langs je hoofd en blijven net lang genoeg stilzitten voor een foto. Je hoort ze vaak eerst: hun vleugels gaan zo snel dat ze zoemen.",
+        ] } },
+        { src: "images/costa-rica/kolibrie-aan-het-drinken.webp", alt: "Een kolibrie drinkt bij de voederplaats", span: 6 },
         { src: "images/costa-rica/kolibrie-violet.webp", alt: "Een kolibrie van dichtbij" },
         { src: "images/costa-rica/kolibrie-voederplaats.webp", alt: "Kolibries bij de voederplaats" },
       ],
+      practical: [
+        { label: "Ligging", t: "6 km van Santa Elena, ongeveer een kwartier rijden." },
+        { label: "Open", t: "Elke dag van 7 tot 16 uur." },
+        { label: "Paden", t: "Samen 8,3 km, verdeeld over drie circuits." },
+        { label: "Hoogte", t: "Ongeveer 1.550 meter, dus frisser dan aan de kust." },
+      ],
       tips: [
-        "Het reservaat is open van 7 tot 16 uur. In de voormiddag heb je de meeste kans op helder zicht.",
-        "Neem een regenjas en een trui mee: het is er frisser en natter dan aan de kust.",
+        "Ga in de voormiddag, dan heb je de meeste kans op helder zicht.",
+        "Neem een regenjas en een trui mee, ook als de zon schijnt.",
         "Draag gesloten schoenen, de paden kunnen glad zijn.",
+        "Wil je de quetzal zien, neem dan een gids. Die weten waar ze zitten.",
         "Sla de kolibries bij de ingang niet over.",
       ],
     },
@@ -178,27 +210,42 @@ export default {
       hero: { src: "images/costa-rica/extremo-kabel-over-het-dal.webp", alt: "De kabels over het groene dal van Monteverde" },
       body: [
         { h: "Aan de kabel over het dal", p: [
-          "Monteverde Extremo Park heeft een parcours van een tiental ziplines, door het bos en over het dal. De langste is ongeveer een kilometer. Die doe je als Superman: je hangt plat op je buik, met je armen vooruit. Eén kabel gaat zelfs door een tunnel onder de grond.",
-          "Wie durft, sluit af met de Tarzan-schommel. Reken op ongeveer drie uur.",
+          "In Monteverde kan je op verschillende plekken ziplinen, en Extremo Park staat bekend om zijn lange kabels. Je doet er een tiental kabels, samen goed voor ongeveer 4 kilometer, door het bos en over het dal. Op het hoogste punt hang je ruim 100 meter boven de grond.",
+          "De langste kabel is een kilometer. Die doe je als Superman: je hangt plat op je buik, met je armen vooruit. Een andere gaat door een tunnel van zo'n 200 meter onder de grond.",
+          "Daarnaast is er een afdaling aan een touw van 30 meter, en wie durft, sluit af met de Tarzan-schommel: een sprong van een platform van 50 meter hoog. Reken op ongeveer drie uur.",
         ] },
-        { h: "Wat kost het?", p: ["Wij betaalden in september 2025 €119 voor ons tweeën."] },
+        { h: "Wat kost het?", p: [
+          "Tickets zijn er vanaf ongeveer €62 per persoon. Wij betaalden in september 2025 €119 voor ons tweeën.",
+        ] },
       ],
       gallery: [
-        { section: { h: "Door het bos en over het dal", p: ["Je begint tussen de bomen. Daarna gaan de kabels het dal over, en dan zie je pas hoe hoog je hangt."] } },
+        { section: { h: "Door het bos en over het dal", p: [
+          "Je krijgt een harnas en een helm, en uitleg over hoe je moet hangen en remmen. Bij elk platform staan gidsen die je vast- en losmaken. Je begint tussen de bomen. Daarna gaan de kabels het dal over, en dan zie je pas hoe hoog je hangt.",
+        ] } },
         { src: "images/costa-rica/extremo-door-het-bos.webp", alt: "Een zipline door het bos" },
         { src: "images/costa-rica/extremo-platform.webp", alt: "Op een platform tussen de bomen" },
         { src: "images/costa-rica/extremo-kabel-over-het-dal.webp", alt: "De kabels over het dal", span: 6 },
-        { section: { h: "Superman", p: ["In de video komt er iemand vanaf de overkant over het dal gevlogen."] } },
-        { video: "images/costa-rica/extremo-superman-video.mp4", poster: "images/costa-rica/extremo-superman-video.webp", alt: "Een zipliner komt over het dal gevlogen", span: 2, tall: true },
-        { src: "images/costa-rica/extremo-tunnel.webp", alt: "De ingang van de tunnel met Extremo Park erboven", span: 4, fill: true },
+        { section: { h: "Superman en de tunnel", p: [
+          "In de video komt er iemand vanaf de overkant over het dal gevlogen. Na de vlucht door de tunnel kwamen we terug bij het gebouw, waar een ara op de rand zat.",
+        ] } },
+{ video: "images/costa-rica/extremo-superman-video.mp4", poster: "images/costa-rica/extremo-superman-video.webp", alt: "Een zipliner komt over het dal gevlogen", tall: true, center: true },
+        { src: "images/costa-rica/extremo-tunnel.webp", alt: "De ingang van de tunnel met Extremo Park erboven", span: 6 },
         { src: "images/costa-rica/extremo-tunnel-uitgang.webp", alt: "De kabel verdwijnt in de tunnel" },
         { src: "images/costa-rica/extremo-ara.webp", alt: "Een ara op het gebouw van het park" },
         { src: "images/costa-rica/extremo-bord.webp", alt: "Het bord van Monteverde Extremo Park", span: 6 },
       ],
+      practical: [
+        { label: "Duur", t: "Ongeveer drie uur." },
+        { label: "Leeftijd", t: "Vanaf 8 jaar." },
+        { label: "Gewicht", t: "Hoogstens 115 kg voor de ziplines. Voor Superman en de Tarzan-schommel minstens 50 en hoogstens 100 kg." },
+        { label: "Foto's", t: "Je kan ter plaatse foto's en video's van je tour kopen." },
+        { label: "Vervoer", t: "Het park haalt je op bij je hotel in Monteverde of Santa Elena." },
+      ],
       tips: [
-        "Er gelden gewichtslimieten: 115 kg voor de ziplines, en voor sommige onderdelen 100 kg.",
-        "Reserveer vooraf.",
+        "Reserveer vooraf, en vraag de gewichtslimieten na als je er dicht bij zit: ze verschillen per verkoper.",
         "Draag gesloten schoenen en bind lang haar vast.",
+        "De tour gaat ook door bij regen. Neem dus een regenjas mee.",
+        "Hang alles vast wat uit je zakken kan vallen, ook je gsm.",
       ],
     },
     {
@@ -212,25 +259,45 @@ export default {
       body: [
         { h: "Drie tours in één", p: [
           "Bij Don Juan in Santa Elena leer je op ongeveer twee uur hoe koffie, chocolade en rietsuiker gemaakt worden. De gids loopt met je door de plantage en laat elke stap zien, en je mag onderweg meedoen en proeven.",
+          "De plantage is van een familie en is genoemd naar Don Juan Cruz, uit een van de eerste boerenfamilies van Monteverde. De koelte en de hoogte zijn hier goed voor koffie: de bessen rijpen traag en krijgen zo meer smaak.",
         ] },
-        { h: "Wat kost het?", p: ["Wij betaalden in september 2025 €69 voor ons tweeën."] },
+        { h: "Wat kost het?", p: [
+          "Reken op €44 tot €60 per persoon, naargelang waar je boekt. Wij betaalden in september 2025 €69 voor ons tweeën.",
+        ] },
       ],
       gallery: [
-        { section: { h: "Van cacaovrucht tot chocolade", p: ["Een cacaoboon komt uit een vrucht met wit, zoet vruchtvlees. De bonen worden gedroogd, gebrand, gepeld en gemalen. Pas op het einde smaakt het naar chocolade."] } },
-        { src: "images/costa-rica/cacaovrucht.webp", alt: "Een opengesneden cacaovrucht", span: 2, tall: true },
+        { section: { h: "Van cacaovrucht tot chocolade", p: [
+          "Een cacaoboon komt uit een vrucht met wit, zoet vruchtvlees. Dat vruchtvlees kan je opeten, en het smaakt helemaal niet naar chocolade. De bonen erin zijn bitter. Ze moeten eerst gisten, en worden dan gedroogd, gebrand, gepeld en gemalen.",
+          "Door het malen smelt het vet in de boon, en krijg je een warme, donkere pasta. Dat vet is cacaoboter. Pas met suiker erbij wordt het de chocolade die je kent.",
+        ] } },
+{ src: "images/costa-rica/cacaovrucht.webp", alt: "Een opengesneden cacaovrucht", span: 2, tall: true },
+        { src: "images/costa-rica/cacaobonen-drogen.webp", alt: "Cacaobonen drogen", span: 4, fill: true },
         { src: "images/costa-rica/cacaobonen-pellen.webp", alt: "Gedroogde cacaobonen op tafel", span: 2, tall: true },
-        { src: "images/costa-rica/cacao-kopjes.webp", alt: "Beschilderde kopjes op tafel", span: 2, tall: true },
-        { src: "images/costa-rica/cacaobonen-drogen.webp", alt: "Cacaobonen drogen" },
-        { src: "images/costa-rica/cacao-proeverij.webp", alt: "Cacaoboter op een schaaltje" },
-        { src: "images/costa-rica/cacao-malen.webp", alt: "De cacaobonen gaan door de molen", span: 6 },
-        { section: { h: "Suikerriet en bananen", p: ["Het suikerriet gaat door een houten pers, met ernaast een beschilderde ossenkar. Die karren zijn een symbool van Costa Rica: vroeger brachten ze de koffie naar de kust."] } },
-        { src: "images/costa-rica/suikerrietpers.webp", alt: "De suikerrietpers bij een beschilderde ossenkar", span: 2, tall: true },
-        { src: "images/costa-rica/bananenplanten.webp", alt: "Bananenplanten op de plantage", span: 4, fill: true },
-        { section: { h: "Van bes tot koffie", p: ["Koffie groeit als rode bes aan een struik. Na het pellen liggen de bonen te drogen, hier zelfs in de vorm van een hart."] } },
+        { src: "images/costa-rica/cacao-proeverij.webp", alt: "Cacaoboter op een schaaltje", span: 4, fill: true },
+        { src: "images/costa-rica/cacao-kopjes.webp", alt: "Beschilderde kopjes op tafel" },
+        { src: "images/costa-rica/cacao-malen.webp", alt: "De cacaobonen gaan door de molen" },
+        { section: { h: "Suikerriet en bananen", p: [
+          "Het suikerriet gaat door een houten pers, en het sap dat eruit komt, wordt ingekookt tot suiker. Ernaast staat een beschilderde ossenkar. Zulke karren brachten vroeger de koffie van de bergen naar de kust. Ze zijn een nationaal symbool van Costa Rica en staan op de UNESCO-lijst van immaterieel erfgoed.",
+        ] } },
+{ src: "images/costa-rica/suikerrietpers.webp", alt: "De suikerrietpers bij een beschilderde ossenkar" },
+        { src: "images/costa-rica/bananenplanten.webp", alt: "Bananenplanten op de plantage" },
+        { section: { h: "Van bes tot koffie", p: [
+          "Koffie groeit als rode bes aan een struik, en wordt met de hand geplukt. In elke bes zitten meestal twee bonen. De machine haalt het vruchtvlees eraf, en daarna liggen de bonen te drogen, hier zelfs in de vorm van een hart. Pas bij het branden krijgen ze hun bruine kleur en hun geur.",
+        ] } },
         { src: "images/costa-rica/koffiebonen-in-de-hand.webp", alt: "Koffiebonen in de hand" },
         { src: "images/costa-rica/koffiemachine.webp", alt: "De machine die de koffiebessen verwerkt" },
         { src: "images/costa-rica/koffiebonen-drogen.webp", alt: "Drogende koffiebonen met een hart erin" },
         { src: "images/costa-rica/koffieplantage.webp", alt: "Het groen rond de plantage" },
+      ],
+      practical: [
+        { label: "Duur", t: "Ongeveer twee uur." },
+        { label: "Vertrek", t: "Meestal om 8, 10, 13 en 15 uur." },
+        { label: "Taal", t: "Engels of Spaans." },
+        { label: "Kledij", t: "Gesloten schoenen en iets tegen de muggen." },
+      ],
+      tips: [
+        "Neem de tour in de voormiddag en combineer hem met de rit naar La Fortuna. Dat deden wij ook.",
+        "Koffie en chocolade van de plantage kan je in het winkeltje kopen. Een mooi en licht souvenir.",
       ],
     },
     {
@@ -243,29 +310,46 @@ export default {
       hero: { src: "images/costa-rica/fortuna-waterval.webp", alt: "De waterval van La Fortuna stort in een groen bekken" },
       body: [
         { h: "70 meter naar beneden", p: [
-          "De waterval van La Fortuna stort 70 meter naar beneden in een turquoise bekken, midden in het regenwoud. Om er te komen neem je ongeveer 530 treden, en die moet je daarna ook weer omhoog. Beneden mag je zwemmen, en er zijn redders.",
-          "Het domein wordt beheerd door een lokale vereniging zonder winstoogmerk, die de opbrengst in de streek steekt.",
+          "De waterval van La Fortuna stort 70 meter naar beneden in een turquoise bekken, midden in het regenwoud. Hij ligt op 5,5 kilometer van het dorp, aan de voet van de Cerro Chato, een slapende vulkaan naast Arenal. Rond de waterval ligt een reservaat van 85 hectare.",
+          "Om er te komen neem je ongeveer 530 treden. Naar beneden doe je er een kwartier tot twintig minuten over, naar boven tot een half uur. Beneden mag je zwemmen, en er zijn redders.",
         ] },
-        { h: "Wat kost het?", p: ["Reken op ongeveer €17 tot €19 per persoon. Wij betaalden in september 2025 samen €35. Parkeren is gratis."] },
+        { h: "Van het dorp zelf", p: [
+          "De waterval wordt niet uitgebaat door een bedrijf of door de staat, maar door het dorp zelf. Dat gebeurt via ADIFORT, een vereniging van inwoners die al sinds 1969 bestaat. Met de opbrengst van de tickets betalen ze onder andere wegen, scholen, sport en cultuur in La Fortuna. Er komen meer dan 120.000 bezoekers per jaar.",
+        ] },
+        { h: "Wat kost het?", p: [
+          "Reken op ongeveer €17 tot €19 per persoon. Wij betaalden in september 2025 samen €35. Parkeren is gratis.",
+        ] },
       ],
       warn: { label: "Opgelet", h: "El Salto is niet zonder gevaar", p: "Bij de touwschommel van El Salto is er geen toezicht en zijn al meerdere mensen verdronken, ook in 2026. Ga nooit het water in na regen of als de rivier hoog staat of snel stroomt. Buitenlandse Zaken raadt af om in het regenseizoen, van mei tot december, in rivieren te zwemmen." },
       gallery: [
-        { section: { h: "De trappen af", p: ["Rond kwart over negen begonnen we aan de afdaling. Onderweg zijn er rustpunten, en die zijn op de terugweg geen overbodige luxe. Bij een ervan hangt een bord dat liefdesscènes verbiedt. Niet kussen dus."] } },
+        { section: { h: "De trappen af", p: [
+          "Rond kwart over negen begonnen we aan de afdaling. Boven heb je eerst een uitkijkpunt, waar je de waterval in de verte tussen het groen ziet vallen.",
+          "Onderweg zijn er rustpunten, en die zijn op de terugweg geen overbodige luxe. Bij een ervan hangt een bord dat liefdesscènes verbiedt. Niet kussen dus.",
+        ] } },
         { src: "images/costa-rica/fortuna-waterval-van-ver.webp", alt: "De waterval in de verte tussen het groen", span: 6 },
-        { src: "images/costa-rica/fortuna-brug.webp", alt: "Het bruggetje op het pad", span: 2, tall: true },
-        { src: "images/costa-rica/fortuna-trappen.webp", alt: "De trappen naar beneden", span: 4, fill: true },
+{ src: "images/costa-rica/fortuna-brug.webp", alt: "Het bruggetje op het pad" },
+        { src: "images/costa-rica/fortuna-trappen.webp", alt: "De trappen naar beneden" },
         { src: "images/costa-rica/fortuna-rustpunt.webp", alt: "Een kraantje met drinkwater en een bord dat liefdesscènes verbiedt", span: 6 },
-        { section: { h: "Zwemmen onder de waterval", p: ["Beneden ligt een groot bekken met keien eromheen. Je kan er vanaf de rotsen in springen, met de waterval vlak achter je."] } },
-        { src: "images/costa-rica/fortuna-waterval.webp", alt: "De waterval stort in het bekken", span: 6 },
-        { video: "images/costa-rica/fortuna-sprong-video.mp4", poster: "images/costa-rica/fortuna-sprong-video.webp", alt: "Een sprong van de rots in het bekken onder de waterval", span: 2, tall: true },
-        { src: "images/costa-rica/fortuna-joke-in-het-water.webp", alt: "Joke zwemt voor de waterval", span: 4, fill: true },
+        { section: { h: "Zwemmen onder de waterval", p: [
+          "Beneden ligt een groot bekken met keien eromheen. Vlak bij de waterval is de stroming sterk en waait het water in je gezicht. Je kan er vanaf de rotsen in springen, met de waterval vlak achter je. Zoek je het rustiger, dan ga je iets verder in de rivier zitten.",
+        ] } },
+{ src: "images/costa-rica/fortuna-waterval.webp", alt: "De waterval stort in het bekken" },
+        { src: "images/costa-rica/fortuna-joke-in-het-water.webp", alt: "Joke zwemt voor de waterval" },
+        { video: "images/costa-rica/fortuna-sprong-video.mp4", poster: "images/costa-rica/fortuna-sprong-video.webp", alt: "Een sprong van de rots in het bekken onder de waterval", tall: true, center: true },
         { section: { h: "De touwschommel van El Salto", p: ["Bij La Fortuna ligt El Salto, een gratis zwemplek in de rivier met een touw aan een boom. Wij waren er de avond voordien, en Rob waagde zijn kans."] } },
         { video: "images/costa-rica/el-salto-touwschommel-video.mp4", poster: "images/costa-rica/el-salto-touwschommel-video.webp", alt: "Rob slingert aan het touw de rivier in bij El Salto", span: 6 },
+      ],
+      practical: [
+        { label: "Ligging", t: "5,5 km van La Fortuna, ongeveer een kwartier rijden." },
+        { label: "Open", t: "Elke dag van 7 tot 17 uur. De laatste bezoekers mogen om 16 uur binnen." },
+        { label: "Trappen", t: "Ongeveer 530 treden naar beneden, en evenveel terug." },
+        { label: "Parkeren", t: "Gratis, bij de ingang." },
       ],
       tips: [
         "Kom bij opening, rond 7 uur. Dan is het nog rustig.",
         "Draag schoenen die nat mogen worden: de oever ligt vol keien.",
         "Neem water mee voor de klim terug. Langs de trap kan je je fles bijvullen.",
+        "Na veel regen kan zwemmen verboden zijn. Vraag het aan de kassa voor je naar beneden gaat.",
       ],
     },
     {
@@ -278,22 +362,39 @@ export default {
       hero: { src: "images/costa-rica/mistico-hangbrug.webp", alt: "Een lange hangbrug door het regenwoud van Místico" },
       body: [
         { h: "Tussen de boomkruinen", p: [
-          "Místico Arenal Hanging Bridges is een privéreservaat bij het meer van Arenal. Het pad is 3,2 kilometer lang en gaat over zestien bruggen: tien vaste en zes hangbruggen. De langste hangbrug is bijna 100 meter, en op de hoogste hang je zo'n 50 meter boven de grond.",
+          "Místico Arenal Hanging Bridges is een privéreservaat van zo'n 250 hectare bij het meer van Arenal. Het pad is 3,2 kilometer lang en gaat over zestien bruggen: tien vaste en zes hangbruggen. De langste hangbrug is bijna 100 meter, en op de hoogste hang je zo'n 50 meter boven de grond.",
+          "Het regenwoud van het laagland loopt hier over in dat van de bergen, en daardoor leeft er veel. Er zijn zo'n 350 soorten vogels geteld, en met wat geluk zie je apen, luiaards, neusberen of een slang.",
           "Wij waren er rond acht uur en deden er ruim twee uur over, met veel stops.",
         ] },
-        { h: "Wat kost het?", p: ["Wij betaalden in september 2025 €58 voor ons tweeën."] },
+        { h: "Nog altijd van de familie", p: [
+          "De grond was van Adrian Castillo en Landelina Rodríguez, een boerenkoppel uit La Fortuna. Het park aanleggen duurde twaalf jaar, en vandaag houden hun kleinkinderen het open.",
+        ] },
+        { h: "Wat kost het?", p: [
+          "Een ticket zonder gids kost ongeveer €30 per persoon. Wij betaalden in september 2025 €58 voor ons tweeën.",
+        ] },
       ],
       gallery: [
-        { section: { h: "Van brug naar brug", p: ["De hangbruggen wiebelen een beetje, zeker als er nog iemand op loopt. Door het rooster zie je het bos onder je voeten."] } },
+        { section: { h: "Van brug naar brug", p: [
+          "De hangbruggen wiebelen een beetje, zeker als er nog iemand op loopt. Door het rooster zie je het bos onder je voeten. Onderweg kom je langs een waterval.",
+        ] } },
         { src: "images/costa-rica/mistico-hangbrug.webp", alt: "Een hangbrug tussen de bomen", span: 6 },
         { src: "images/costa-rica/mistico-op-de-hangbrug.webp", alt: "Op de hangbrug tussen de boomkruinen" },
         { src: "images/costa-rica/mistico-plattegrond.webp", alt: "Het plan met de bruggen van Místico" },
         { src: "images/costa-rica/mistico-uitzicht.webp", alt: "Uitzicht over het regenwoud" },
         { src: "images/costa-rica/mistico-waterval.webp", alt: "Een waterval langs het pad" },
-        { section: { h: "De vulkaan Arenal", p: ["Arenal is 1.670 meter hoog en heeft de vorm van een perfecte kegel. In 1968 barstte hij na eeuwen stilte plots uit, en hij bleef actief tot 2010. De top zit vaak in de wolken, maar wij hadden geluk."] } },
+        { section: { h: "De vulkaan Arenal", p: [
+          "Arenal is 1.670 meter hoog en heeft de vorm van een perfecte kegel. Eeuwenlang was hij stil en stond hij vol bos. Tot hij op 29 juli 1968 om half acht 's ochtends uitbarstte. Drie dorpen verdwenen: Tabacón, Pueblo Nuevo en San Luis. Er vielen 87 doden. La Fortuna, aan de andere kant van de berg, bleef gespaard.",
+          "Daarna bleef de vulkaan meer dan veertig jaar actief, met lava en vallende rotsen die je 's nachts zag gloeien. Zo kwamen de eerste toeristen. Sinds 2010 is hij rustig. De top zit vaak in de wolken, maar wij hadden geluk.",
+        ] } },
         { src: "images/costa-rica/arenal-vulkaan.webp", alt: "De vulkaan Arenal boven het regenwoud", span: 6 },
         { src: "images/costa-rica/arenal-vanaf-de-weg.webp", alt: "Arenal vanaf de weg in de namiddag" },
         { src: "images/costa-rica/meer-van-arenal.webp", alt: "Het meer van Arenal met de vulkaan erachter" },
+      ],
+      practical: [
+        { label: "Ligging", t: "20 km van La Fortuna, ongeveer een half uur rijden." },
+        { label: "Duur", t: "Twee tot tweeënhalf uur zonder gids." },
+        { label: "Parkeren", t: "Gratis. Je hebt geen 4x4 nodig." },
+        { label: "Met kinderen", t: "Je kan er een buggy huren." },
       ],
       tips: [
         "Ga in de vroege ochtend. Dan zijn de dieren actiever en heb je de meeste kans om de vulkaan zonder wolken te zien.",
@@ -311,20 +412,30 @@ export default {
       hero: { src: "images/costa-rica/tabacon-bad-met-waterval.webp", alt: "Een warme waterval tussen de palmen van Tabacón" },
       body: [
         { h: "Een warme rivier door de jungle", p: [
-          "Tabacón ligt aan de voet van de vulkaan Arenal, bij La Fortuna. Het water wordt onder de grond opgewarmd en stroomt als een warme rivier door een tropische tuin. Er zijn meer dan twintig baden, van lauw tot heet, met watervallen waar je onder kan zitten.",
+          "Tabacón ligt aan de voet van de vulkaan Arenal, 12 kilometer van La Fortuna. Regenwater zakt er diep in de grond, wordt opgewarmd door het hete gesteente onder de vulkaan en komt als een warme rivier weer naar boven. Die stroomt hier door een tropische tuin. Er zijn meer dan twintig baden, van lauw tot heet, met watervallen waar je onder kan zitten.",
           "Wij waren er van de late voormiddag tot het donker werd.",
         ] },
-        { h: "Wat kost het?", p: ["Goedkoop is het niet. Wij betaalden in september 2025 €174 voor ons tweeën, en nog €67 voor eten en drinken. De prijs hangt af van het seizoen en van het pakket."] },
+        { h: "Een naam met een geschiedenis", p: [
+          "Tabacón was vroeger een dorp. In juli 1968 merkten de bewoners dat de rivier plots zo warm werd dat het vee er niet meer uit wilde drinken. Kort daarna barstte Arenal uit, en het dorp verdween samen met Pueblo Nuevo en San Luis.",
+          "De rivier bleef warm. Mensen kwamen er 's avonds baden met zicht op de gloeiende lava, en in 1993 ging op die plek het resort open.",
+        ] },
+        { h: "Wat kost het?", p: [
+          "Goedkoop is het niet. Wij betaalden in september 2025 €174 voor ons tweeën, en nog €67 voor eten en drinken. De prijs hangt af van het seizoen en van het pakket.",
+        ] },
       ],
       goldTip: { label: "Gratis alternatief", p: ["Vlak bij Tabacón stroomt dezelfde soort warme rivier ook gewoon langs de weg: El Choyín. Daar is geen toezicht en er zijn geen voorzieningen, maar je betaalt er niets."] },
       gallery: [
-        { section: { h: "Baden en watervallen", p: ["Elk pad in de tuin komt uit bij een ander bad. Dicht bij de bron is het water het warmst, verder naar beneden koelt het af."] } },
+        { section: { h: "Baden en watervallen", p: [
+          "Elk pad in de tuin komt uit bij een ander bad. Dicht bij de bron is het water het warmst, verder naar beneden koelt het af. Onder sommige watervallen kan je gaan zitten, en dat voelt als een stevige massage.",
+        ] } },
         { src: "images/costa-rica/tabacon-bad-met-waterval.webp", alt: "De warme rivier valt in een bad", span: 6 },
         { src: "images/costa-rica/tabacon-waterval.webp", alt: "Een waterval in de tuin" },
         { src: "images/costa-rica/tabacon-warm-bad.webp", alt: "Een warm bad tussen de planten" },
         { src: "images/costa-rica/tabacon-brug-en-waterval.webp", alt: "Een brug bij de waterval" },
         { src: "images/costa-rica/tabacon-trap-naar-bad.webp", alt: "Een trap naar een van de baden" },
-        { section: { h: "De tuin", p: ["Ook als je niet in het water zit, is het er mooi: palmen, bloemen en overal het geluid van de rivier."] } },
+        { section: { h: "De tuin", p: [
+          "Ook als je niet in het water zit, is het er mooi: palmen, bloemen en overal het geluid van de rivier. Tussen de planten staan ligbedden waar je kan uitrusten.",
+        ] } },
         { video: "images/costa-rica/tabacon-tuin-video.mp4", poster: "images/costa-rica/tabacon-tuin-video.webp", alt: "De rivier door de tuin van Tabacón", span: 6 },
         { src: "images/costa-rica/tabacon-tuin.webp", alt: "De tropische tuin" },
         { src: "images/costa-rica/tabacon-tussen-de-palmen.webp", alt: "Een pad tussen de palmen" },
@@ -338,11 +449,15 @@ export default {
         { src: "images/costa-rica/tabacon-schemering.webp", alt: "Tabacón bij schemering" },
         { src: "images/costa-rica/tabacon-avond.webp", alt: "Lichtjes in de tuin als het donker wordt" },
       ],
+      practical: [
+        { label: "Ligging", t: "12 km van La Fortuna, op de weg naar het meer van Arenal." },
+        { label: "Open", t: "Elke dag van 10 tot 22 uur." },
+        { label: "Tickets", t: "Een dagticket kost vanaf ongeveer €92. Vooraf reserveren." },
+      ],
       tips: [
-        "Reserveer vooraf.",
-        "Tabacón is open van 10 tot 22 uur. Met een dagticket kan je blijven tot het donker is.",
+        "Kom in de voormiddag en blijf tot het donker is. In de avond is de sfeer helemaal anders.",
         "Drink genoeg water en wissel af met een kouder bad.",
-        "Doe je waterschoenen of slippers aan: de stenen zijn glad.",
+        "Doe waterschoenen of slippers aan: de stenen zijn glad.",
       ],
     },
     {
@@ -355,19 +470,30 @@ export default {
       hero: { src: "images/costa-rica/cahuita-kustlijn.webp", alt: "Palmen aan de kust van Nationaal Park Cahuita" },
       body: [
         { h: "Tussen jungle en zee", p: [
-          "Cahuita ligt aan de zuidelijke Caraïbische kust. Het park beschermt sinds 1970 het belangrijkste koraalrif van Costa Rica en het stuk regenwoud erachter. Er loopt één vlak pad van acht tot negen kilometer langs de kust, met aan de ene kant de jungle en aan de andere kant de zee.",
+          "Cahuita ligt aan de zuidelijke Caraïbische kust, op 43 kilometer van Limón. Het park beschermt het belangrijkste koraalrif van Costa Rica en het stuk regenwoud erachter. Het rif is 600 hectare groot en telt 35 soorten koraal. Er loopt één vlak pad van acht tot negen kilometer langs de kust, met aan de ene kant de jungle en aan de andere kant de zee.",
           "Wij gingen rond half negen binnen in het dorp en waren er rond één uur weer uit.",
         ] },
-        { h: "Wat kost het?", p: ["Aan de ingang in het dorp, Kelly Creek, geef je een vrije bijdrage. Aan de andere kant, bij Puerto Vargas, betaal je ongeveer €5."] },
+        { h: "Een park van het dorp", p: [
+          "De eerste bewoners kwamen naar Cahuita voor de zeeschildpadden, die bij het rif kwamen eten. Later kwamen er families uit Jamaica, die aan de spoorlijn naar Limón hadden gewerkt. Je merkt het aan de muziek, het eten en het Engels dat je er op straat hoort.",
+          "In 1970 werd het rif beschermd, en in 1978 werd het een nationaal park. Sinds 1998 beheert het dorp het park mee, en dat is uniek in Costa Rica. Daarom betaal je aan de kant van het dorp geen vaste prijs, maar geef je wat je wil.",
+        ] },
+        { h: "Wat kost het?", p: [
+          "Aan de ingang in het dorp, Kelly Creek, geef je een vrije bijdrage. Aan de andere kant, bij Puerto Vargas, betaal je ongeveer €5.",
+        ] },
       ],
       gallery: [
         { section: { h: "Vanuit het dorp het park in", p: ["De ingang ligt in het dorp zelf, en je loopt er al snel onder de palmen."] } },
         { src: "images/costa-rica/cahuita-ingang.webp", alt: "De ingang van het park in Cahuita", span: 6 },
-        { section: { h: "Palmen boven het water", p: ["De palmen groeien hier schuin over het strand. Eentje lag precies goed voor een pauze."] } },
+        { section: { h: "Palmen boven het water", p: [
+          "De palmen groeien hier schuin over het strand. Eentje lag precies goed voor een pauze. Je kan onderweg op verschillende plekken de zee in, en bij Punta Cahuita ligt het rif vlak voor de kust.",
+        ] } },
         { src: "images/costa-rica/cahuita-op-de-palm.webp", alt: "Rob ligt op een schuine palmboom", span: 6 },
         { src: "images/costa-rica/cahuita-kustlijn.webp", alt: "De zee tussen de palmen" },
         { src: "images/costa-rica/cahuita-in-zee.webp", alt: "Rob in het ondiepe water" },
-        { section: { h: "Wat er allemaal rondloopt", p: ["Een wasbeer stak met haar jong het pad over, een kapucijnaap zat te eten op een tak en boven ons hing een hele groep brulapen."] } },
+        { section: { h: "Wat er allemaal rondloopt", p: [
+          "Een wasbeer stak met haar jong het pad over, een kapucijnaap zat te eten op een tak en boven ons hing een hele groep brulapen. Hun gebrul draagt kilometers ver, en klinkt eerder als een monster dan als een aap.",
+          "In het park leven ook luiaards, neusberen en leguanen.",
+        ] } },
         { video: "images/costa-rica/cahuita-pad-video.mp4", poster: "images/costa-rica/cahuita-pad-video.webp", alt: "Een wasbeer met jong op het pad", span: 6 },
         { video: "images/costa-rica/cahuita-kapucijnaap-video.mp4", poster: "images/costa-rica/cahuita-kapucijnaap-video.webp", alt: "Een kapucijnaap eet op een tak" },
         { video: "images/costa-rica/cahuita-brulapen-video.mp4", poster: "images/costa-rica/cahuita-brulapen-video.webp", alt: "Een groep brulapen in de bomen" },
@@ -379,11 +505,18 @@ export default {
         { src: "images/costa-rica/playa-negra.webp", alt: "Het strand met zwart zand" },
         { src: "images/costa-rica/playa-negra-zwart-zand.webp", alt: "Zwart zand en de zee" },
       ],
+      practical: [
+        { label: "Ligging", t: "In het dorp Cahuita, 43 km ten zuiden van Limón." },
+        { label: "Open", t: "Vanaf 8 uur. Na 16 uur moet je het park uit zijn." },
+        { label: "Pad", t: "Acht tot negen kilometer in één richting, helemaal vlak." },
+        { label: "Snorkelen", t: "Mag alleen met een lokale gids." },
+      ],
       tips: [
-        "Kom vroeg: het park is open vanaf 8 uur, en dan zie je de meeste dieren.",
+        "Kom vroeg, dan zie je de meeste dieren.",
         "Het pad gaat maar in één richting. Loop een stuk en keer om, of regel vooraf hoe je vanaf Puerto Vargas terugkomt.",
         "Laat geen eten zichtbaar liggen. De wasberen en apen weten perfect wat een rugzak is.",
         "Neem muggenspray, water en zwemkledij mee.",
+        "Neem wat cash mee voor de bijdrage aan de ingang.",
       ],
     },
     {
@@ -396,19 +529,30 @@ export default {
       hero: { src: "images/costa-rica/manzanillo-wrak.webp", alt: "Het wrak van de Yicel op het strand bij Manzanillo" },
       body: [
         { h: "De rustige kant van het land", p: [
-          "Ten zuiden van Puerto Viejo loopt een weg langs de ene na de andere baai: Playa Cocles, Playa Chiquita, Punta Uva en op het einde Manzanillo. De sfeer is hier Caraïbisch, met kokosmelk in het eten en veel fietsen op de weg.",
+          "Ten zuiden van Puerto Viejo loopt een weg van 13 kilometer langs de ene na de andere baai: Playa Cocles, Playa Chiquita, Punta Uva en op het einde Manzanillo. Daar stopt de weg. Erachter begint het natuurgebied Gandoca-Manzanillo, dat sinds 1985 beschermd is en doorloopt tot aan de grens met Panama.",
+          "De sfeer is hier Caraïbisch. Veel bewoners stammen af van families uit Jamaica en andere eilanden, en in de heuvels wonen de Bribri, een van de inheemse volken van Costa Rica. Het gerecht van de streek is rice and beans: rijst met bonen, gekookt in kokosmelk.",
           "En er is nog een verschil: terwijl het in september en oktober aan de Stille Oceaan het hardst regent, zijn dat hier net de droogste maanden.",
         ] },
       ],
       gallery: [
-        { section: { h: "Het wrak van de Yicel", p: ["In december 2017 maakte het vrachtschip Yicel water. De kapitein zette het met opzet op het strand, en niemand raakte gewond. Het schip van 41 meter ligt er nog altijd. Het zakt weg in het zand en staat vol graffiti."] } },
+        { section: { h: "Het wrak van de Yicel", p: [
+          "In december 2017 maakte het vrachtschip Yicel water, varend onder de vlag van Panama. De kapitein zette het met opzet op het strand, en niemand raakte gewond. Het schip van 41 meter ligt er nog altijd. Het zakt weg in het zand en staat vol graffiti.",
+        ] } },
         { src: "images/costa-rica/manzanillo-wrak.webp", alt: "Het wrak vol graffiti op het strand", span: 6 },
         { src: "images/costa-rica/manzanillo-wrak-van-ver.webp", alt: "Het wrak vanaf het strand", span: 6 },
         { section: { h: "Een schommel boven het water", p: ["Aan een van de stranden hangt een schommel aan een boom, vlak boven de golven."] } },
         { src: "images/costa-rica/schommel-aan-zee.webp", alt: "Joke op een schommel aan zee", span: 6 },
-        { section: { h: "Zonsopgang op Playa Cocles", p: ["Aan deze kust komt de zon op boven zee. Op onze laatste ochtend stonden we er om half zes voor op."] } },
+        { section: { h: "Zonsopgang op Playa Cocles", p: [
+          "Aan deze kust komt de zon op boven zee. Op onze laatste ochtend stonden we er om half zes voor op.",
+          "Playa Cocles is het eerste strand na Puerto Viejo, ongeveer anderhalve kilometer lang, met een klein eilandje voor de kust. Het is een bekend strand om te surfen, en dat betekent ook: sterke stroming.",
+        ] } },
         { src: "images/costa-rica/cocles-zonsopgang.webp", alt: "Zonsopgang op Playa Cocles", span: 6 },
         { src: "images/costa-rica/cocles-eilandje.webp", alt: "Het strand met het eilandje voor de kust", span: 6 },
+      ],
+      practical: [
+        { label: "Ligging", t: "Playa Cocles ligt 3 km ten zuiden van Puerto Viejo, Manzanillo 13 km." },
+        { label: "Beste tijd", t: "September en oktober, de droogste maanden aan deze kust." },
+        { label: "In de buurt", t: "Het Jaguar Rescue Center in Playa Chiquita vangt gewonde dieren op. Rondleidingen van maandag tot zaterdag om 9:30 en 11:30, ongeveer €22. Een jaguar zie je er niet: het centrum is genoemd naar een weesje van vroeger." },
       ],
       tips: [
         "De stroming is op Playa Cocles erg sterk. Zwem alleen tussen de vlaggen, bij de redders.",
