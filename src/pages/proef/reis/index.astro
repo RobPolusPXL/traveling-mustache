@@ -5,4 +5,4 @@ import BreedKeuze from "../../../components/proef/BreedKeuze.astro";
 import { trips } from "../../../lib/data";
 const t = trips.find((x) => x.slug === "bosnie-juni-2026")!;
 ---
-<Base title={`Proef: ${t.title}`} description="Proefversie." path="proef/reis/" noindex><article id="trip"><TripPageBreed t={t} /></article><BreedKeuze klasse="verhaal" /></Base>
+<Base title={`Proef: ${t.title}`} description="Proefversie." path="proef/reis/" noindex><article id="trip"><TripPageBreed t={t} /></article><BreedKeuze keuzes={{ verhaal: "Breed" }} /></Base>

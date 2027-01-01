@@ -2,39 +2,40 @@
 // Enkel voor de proefpagina's: wissel tussen de huidige en de brede indeling, en ga naar de andere proefpagina's.
 import "../../styles/breed.css";
 import { u } from "../../lib/util";
-interface Props { klasse?: "breed" | "verhaal" | "zigzag" }
-const { klasse = "breed" } = Astro.props;
+// keuzes: klasse op <body> => tekst op de knop; de eerste staat standaard aan
+interface Props { keuzes?: Record<string, string> }
+const { keuzes = { breed: "Breed" } } = Astro.props;
 const PAGINAS = { Home: "proef/", Land: "proef/land/", Plaats: "proef/plaats/", Reis: "proef/reis/", "Reis zigzag": "proef/zigzag/" };
 const hier = Astro.url.pathname.replace(/\/?$/, "/");
 ---
-<div class="proef-balk" data-klasse={klasse}>
+<div class="proef-balk">
   <nav aria-label="Proefpagina's">{Object.entries(PAGINAS).map(([t, p]) => <a href={u(p)} aria-current={u(p) === hier ? "page" : undefined}>{t}</a>)}</nav>
   <div role="group" aria-label="Indeling">
     <button type="button" data-breed="nee" aria-pressed="false">Nu</button>
-    <button type="button" data-breed="ja" aria-pressed="true">Breed</button>
+    {Object.entries(keuzes).map(([k, t]) => <button type="button" data-breed={k} aria-pressed="false">{t}</button>)}
   </div>
   <span class="proef-smal">Verschil pas zichtbaar vanaf 2200 px breed</span>
 </div>
 <script>
   const SLEUTEL = "tm-proef-breed";
-  const klasse = document.querySelector<HTMLElement>(".proef-balk")!.dataset.klasse!;
   const knoppen = [...document.querySelectorAll<HTMLButtonElement>("[data-breed]")];
+  const klassen = knoppen.map((b) => b.dataset.breed!).filter((k) => k !== "nee");
   const fotos = [...document.querySelectorAll<HTMLImageElement>("main img[srcset]")].filter((f) => !f.closest(".hero"));
   const oud = new Map(fotos.map((f) => [f, f.sizes]));
   const scherm = matchMedia("(min-width: 2200px)");
   // in de brede indeling staan foto's groter: laat de browser een versie kiezen die scherp genoeg is
   const maten = () => {
-    const breed = document.body.classList.contains(klasse) && scherm.matches;
+    const breed = klassen.some((k) => document.body.classList.contains(k)) && scherm.matches;
     for (const f of fotos) f.sizes = breed ? `${Math.ceil(f.getBoundingClientRect().width)}px` : oud.get(f)!;
   };
   function kies(k: string) {
-    document.body.classList.toggle(klasse, k === "ja");
+    for (const x of klassen) document.body.classList.toggle(x, x === k);
     for (const b of knoppen) b.setAttribute("aria-pressed", String(b.dataset.breed === k));
     maten();
   }
   let bewaard: string | null = null;
   try { bewaard = localStorage.getItem(SLEUTEL); } catch { /* geen opslag */ }
-  kies(bewaard === "nee" ? "nee" : "ja");
+  kies(bewaard === "nee" || klassen.includes(bewaard!) ? bewaard! : klassen[0]);
   scherm.addEventListener("change", maten);
   for (const b of knoppen) b.addEventListener("click", () => {
     kies(b.dataset.breed!);

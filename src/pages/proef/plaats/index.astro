@@ -6,4 +6,4 @@ import { countries } from "../../../lib/data";
 const c = countries.find((x) => x.slug === "polen")!;
 const a = c.places.find((x) => x.slug === "energylandia")!;
 ---
-<Base title={`Proef: ${a.t}`} description="Proefversie." path="proef/plaats/" hasHero={!!a.hero} noindex><article id="country"><PlacePageBreed c={c} a={a} /></article><BreedKeuze klasse="verhaal" /></Base>
+<Base title={`Proef: ${a.t}`} description="Proefversie." path="proef/plaats/" hasHero={!!a.hero} noindex><article id="country"><PlacePageBreed c={c} a={a} /></article><BreedKeuze keuzes={{ verhaal: "Breed" }} /></Base>
