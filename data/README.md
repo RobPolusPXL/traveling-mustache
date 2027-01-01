@@ -19,7 +19,7 @@ een `cover`, `intro` en `vlag` nodig (`vlag: "pl"` verwijst naar `public/images/
 - `park: true` is een pretpark: komt in het menu, op de homepage en op de kaart.
 - `ok: false` is concept: moet nog door Rob bevestigd worden (wordt gestippeld getoond).
 
-Foto's: zet het bestand in de fotorepo onder `images/<land>/` en vul `src` en `alt` in (allebei verplicht).
+Foto's: zet het bestand in de nieuwste fotorepo onder `images/<land>/`, zet die map bij `mappen` in `src/lib/fotorepos.js` en vul `src` en `alt` in (allebei verplicht).
 
 ## Nieuwe reis
 Maak `data/reizen/<slug>.js` met `export default { ... }`. Zie een bestaande reis voor de velden.
