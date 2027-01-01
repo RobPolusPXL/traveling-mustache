@@ -65,15 +65,33 @@
   }
 
   /* reis, twee dagen per breedte: .zigzag om beurten links en rechts, .naast per twee naast elkaar.
-     De dagen zelf blijven zoals ze zijn. */
-  body:is(.zigzag, .naast) .days {
-    --band: min(90vw, 2460px);
-    margin-inline: calc((100% - var(--band)) / 2);
+     Kop, voet en alle andere onderdelen zijn even breed en volgen dezelfde twee kolommen. De dagen zelf blijven zoals ze zijn. */
+  body:is(.zigzag, .naast) {
+    --tussen: 100px;
+    --max: calc(min(90vw, 2460px) + 48px);
     .day { border-top: 0; padding: 0; }
+
+    main article > .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--tussen); align-items: start; }
+    main article > .wrap > :is(.c-body, .block:has(.days)) { grid-column: 1 / -1; }
+    .c-body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--tussen); }
+    .fact-card dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+    .stay:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 32px; }
+    .stay:only-child .photo { grid-row: 1 / -1; }
+    .stay:only-child > :not(.photo) { grid-column: 2; }
+    .stay:only-child .where { margin-top: 0; }
+    .list, .dest-links { max-width: none; }
+    .dest-links { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
   }
-  body.naast .days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 88px 100px; align-items: start; }
+  body.naast .days {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--tussen);
+    .day { position: relative; padding: 56px 0; }
+    .day:nth-child(-n + 2) { padding-top: 0; --boven: 0px; }
+    /* lichtgrijze lijnen: tussen twee dagen, en tussen twee rijen over de volle breedte */
+    .day:nth-child(odd):not(:last-child)::after { content: ""; position: absolute; top: var(--boven, 56px); bottom: 56px; right: calc(var(--tussen) / -2); width: 1px; background: var(--line); }
+    .day:nth-child(odd):not(:first-child)::before { content: ""; position: absolute; top: 0; left: 0; width: calc(200% + var(--tussen)); height: 1px; background: var(--line); }
+  }
   body.zigzag .days {
-    .day { position: relative; width: calc((100% - 100px) / 2); }
+    .day { position: relative; width: calc((100% - var(--tussen)) / 2); }
     .day:nth-child(even) { margin-left: auto; }
     /* "Meer over" telt niet mee in de hoogte: de volgende dag begint waar de tip eindigt, of de foto's als er geen tip is */
     .day:not(:last-child) .dlinks { position: absolute; }
