@@ -1,0 +1,72 @@
+---
+// Fotogalerij met tekstblokken, video's, een Strava-embed en een iframe tussen de foto's.
+import Photo from "../ui/Photo.astro";
+import { foto, rich } from "../../lib/util";
+import { LINK_ICONS } from "../../lib/icons";
+import { fotomaat } from "../../lib/fotomaat";
+import { galerijSizes } from "../../lib/sizes";
+import { rijen, tekstHoogte, verhouding } from "../../lib/rijen";
+import type { GalerijItem } from "../../lib/schema";
+
+interface Props { items: GalerijItem[]; embed?: string; frame?: string; vervolg?: boolean }
+const { items, embed, frame, vervolg } = Astro.props;
+
+// een groep is één tekst met de foto's die erbij horen; teksten zonder foto's staan samen in een eigen groep
+const groepen: { tekst: GalerijItem[]; beeld: GalerijItem[] }[] = [];
+for (const x of items) {
+  let g = groepen.at(-1);
+  if (!g || (x.section && g.beeld.length)) groepen.push(g = { tekst: [], beeld: [] });
+  (x.section ? g.tekst : g.beeld).push(x);
+}
+for (let i = groepen.length - 1; i >= 0; i--) {
+  const { tekst, beeld } = groepen[i];
+  if (beeld.length && tekst.length > 1) groepen.splice(i, 1, { tekst: tekst.slice(0, -1), beeld: [] }, { tekst: tekst.slice(-1), beeld });
+}
+const maat = (x: GalerijItem) => x.video ? verhouding(x.poster, x.tall ? 2 / 3 : 16 / 9) : x.embed ? 16 / 9 : x.frame ? 2.3 : verhouding(x.src);
+const klassen = (x: GalerijItem) => [x.span && `sp${x.span}`, { tall: x.tall, ctr: x.center, fill: x.fill, nat: x.nat }];
+// een kop als "Ter info: ..." maakt van het tekstblok een grijs infoblok
+const infoTitel = (h: string) => h.match(/^Ter info: (.*)$/)?.[1].replace(/^./, (l) => l.toUpperCase());
+---
+<div class:list={["d-photos", "hike-gal", { vervolg }]}>
+  {groepen.map(({ tekst, beeld }) => {
+    const { stijl, breedte } = rijen(beeld.map(maat), tekst.length ? 50 + tekstHoogte(tekst[0].section!.p) : 0);
+    return (
+      <div class:list={["b-groep", { "b-tekst-alleen": !beeld.length, "b-beeld-alleen": !tekst.length }]} style={beeld.length ? breedte : undefined}>
+        {tekst.length > 0 && <div class="b-tekst">{tekst.map((x) => {
+      const { h, p, links } = x.section!;
+      const info = infoTitel(h);
+      return (
+        <div class:list={["gal-text", { "kader info": info }]}>
+          {info && <b>Ter info</b>}
+          <h2>
+            {info ?? h}
+            {links.length > 0 && (
+              <Fragment>{" "}<span class="gal-links">
+                {links.map((l) => <a class="gal-link" href={l.href} rel="noopener" target="_blank" aria-label={l.label} title={l.label} set:html={LINK_ICONS[l.type]} />)}
+              </span></Fragment>
+            )}
+          </h2>
+          {p.map((t) => <p set:html={rich(t)} />)}
+        </div>
+      );
+        })}</div>}
+        {beeld.length > 0 && <div class="b-beeld">{beeld.map((x, i) => {
+    if (x.video) return (
+      <figure style={stijl[i]} class:list={["video-cell", klassen(x)]}>
+        <video controls playsinline preload="metadata" poster={x.poster && foto(x.poster)} {...(x.poster && fotomaat(x.poster))} aria-label={x.alt}><source src={foto(x.video)} type="video/mp4"></video>
+      </figure>
+    );
+    if (x.frame) return <figure style={stijl[i]} class="frame-cell sp6" set:html={frame} />;
+    if (x.embed) return <figure style={stijl[i]} class:list={["strava-cell", klassen(x)]} set:html={embed} />;
+    return (
+      <figure style={stijl[i]} class:list={klassen(x)}>
+        <Photo p={{ src: x.src!, alt: x.alt }} sizes={galerijSizes(x)} />
+        {x.caption && <figcaption>{x.href ? <a href={x.href} rel="noopener" target="_blank">{x.caption}</a> : x.caption}</figcaption>}
+      </figure>
+    );
+        })}</div>}
+      </div>
+    );
+  })}
+</div>
+{embed && <script is:inline async src="https://strava-embeds.com/embed.js"></script>}

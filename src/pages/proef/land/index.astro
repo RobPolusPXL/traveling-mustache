@@ -1,0 +1,8 @@
+---
+import Base from "../../../layouts/Base.astro";
+import CountryPage from "../../../components/country/CountryPage.astro";
+import BreedKeuze from "../../../components/proef/BreedKeuze.astro";
+import { destinations } from "../../../lib/data";
+const c = destinations.find((x) => x.slug === "bosnie-en-herzegovina")!;
+---
+<Base title={`Proef: ${c.name}`} description="Proefversie." path="proef/land/" noindex><article id="country"><CountryPage c={c} /></article><BreedKeuze /></Base>

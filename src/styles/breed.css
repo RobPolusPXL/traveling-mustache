@@ -1,0 +1,87 @@
+/* Brede schermen (34 inch). Zonder .breed of op een smaller scherm doen de extra omhulsels (.b-...) niets. */
+.b-top, .b-intro, .b-kaders, .b-slot, .b-groep, .b-tekst, .b-beeld { display: contents; }
+.hike-gal.vervolg { margin-top: 12px; }
+/* op gsm krijgt enkel de allereerste foto van een galerij een andere vorm, niet de eerste van elke groep */
+@media (max-width: 700px) { .b-tekst + .b-beeld > figure:first-child:not(.sp6, .tall, .fill, .nat) .photo { aspect-ratio: 4 / 3; } }
+
+@media (min-width: 2200px) {
+  body.breed {
+    --max: min(86vw, 2300px);
+    --kaart: calc((min(86vw, 2300px) - 48px - 5 * 20px) / 6); /* zes kaarten naast elkaar */
+    font-size: 20px;
+
+    /* kop en openingsfoto */
+    .hero { height: min(88vh, 1150px); }
+    .hero.short { height: min(70vh, 900px); }
+    .intro { font-size: 22px; }
+    .tips li, .plist > div, .fact span { font-size: 18px; }
+
+    /* rijen kaarten: ze vullen samen de rij */
+    .cont-track { gap: 20px; }
+    .cont-track .place { flex: 1 0 var(--kaart); aspect-ratio: auto; height: 470px; }
+    .place p { font-size: 17px; }
+    #bestemmingen { display: flex; flex-wrap: wrap; gap: 34px 20px; }
+    #bestemmingen > :is(.block-head, .soon-list) { flex: 0 0 100%; }
+    #bestemmingen > .block-head { padding-bottom: 0; }
+    .cont { flex: 1 1 auto; max-width: 100%; margin: 0; }
+    .cont .place { flex: 1 0 var(--kaart); }
+    .soon-list { padding: 30px 0 40px; }
+    #map { height: min(74vh, 1000px); }
+
+    /* land */
+    .c-body { grid-template-columns: minmax(0, 1200px) 480px; justify-content: space-between; }
+    .places[data-n] { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .places[data-n] .place { flex: 1 0 var(--kaart); max-width: 760px; aspect-ratio: auto; height: 470px; }
+    .places .place-map { flex: 1 0 var(--kaart); aspect-ratio: auto; height: 470px; }
+    .block { margin-top: 96px; }
+    .pgroups { grid-template-columns: repeat(auto-fit, minmax(600px, 1fr)); gap: 48px; align-items: start; }
+    .plist > div { grid-template-columns: 170px 1fr; }
+    .facts { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
+    .gallery { grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); }
+
+    /* foto's in rijen die de breedte vullen, niets afgesneden */
+    :is(.b-beeld, .day .d-photos) {
+      display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 12px; margin: 0;
+      figure { flex: none; width: calc((100% - var(--n) * 12px) * var(--d) - .05px); }
+      figure:is(*, .sp6, .tall, .fill, .nat, :first-child) .photo { aspect-ratio: var(--r); height: auto; }
+      .photo img { height: 100%; }
+      video { aspect-ratio: var(--r); }
+      .frame-cell { width: 100%; }
+      .strava-cell { aspect-ratio: 16 / 9; }
+    }
+
+    /* plaats: tekst links, beeld rechts */
+    .hike-gal { display: block; margin-top: 64px; }
+    .b-groep { display: grid; grid-template-columns: minmax(0, 1fr) min(64%, var(--fb)); gap: 56px; align-items: start; }
+    .b-groep + .b-groep { margin-top: 72px; }
+    .b-beeld-alleen, .b-tekst-alleen { grid-template-columns: minmax(0, 1fr); }
+    .b-tekst { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(640px, 100%), 1fr)); gap: 28px 56px; align-items: start; }
+    .b-tekst > .gal-text { grid-column: auto; margin: 0; columns: 30em auto; column-gap: 56px; }
+    .b-tekst-alleen .gal-text:only-child { columns: 2; > :is(b, h2) { column-span: all; } }
+    :is(.gal-text, .s-body) h2 { break-after: avoid; }
+
+    .b-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 56px; align-items: start; }
+    .b-intro, .b-kaders { display: block; }
+    .b-intro .s-body { margin-bottom: 0; }
+    .b-kaders > :first-child { margin-top: 36px; }
+    .b-kaders .warn-row { grid-template-columns: 1fr; }
+    .b-leeg { grid-template-columns: minmax(0, 1fr); .s-body { columns: 30em auto; column-gap: 56px; } }
+    .b-voorop, .b-top:has(> .s-photos) { grid-template-columns: minmax(0, 1fr) 60%; grid-template-rows: auto 1fr;
+      > :is(.hike-gal, .s-photos) { grid-column: 2; grid-row: 1 / 3; margin-top: 36px; }
+      > .b-kaders { grid-column: 1; }
+    }
+    .s-photos.two { grid-template-columns: 1fr; }
+    .b-slot { display: grid; grid-template-columns: repeat(auto-fit, minmax(700px, 1fr)); gap: 40px 56px; align-items: start; margin-top: 64px; > * { margin: 0; } }
+
+    /* reis: per dag de tekst links en de foto's rechts */
+    .day { display: grid; grid-template-columns: minmax(0, 1fr) min(64%, var(--fb)); grid-template-rows: auto auto auto auto 1fr; column-gap: 56px; align-items: start; }
+    .day > * { grid-column: 1; }
+    .day > .d-photos { grid-column: 2; grid-row: 1 / -1; }
+    .day .dbody { columns: 30em auto; column-gap: 56px; }
+    .day:not(:has(.d-photos)) { grid-template-columns: minmax(0, 1fr); }
+    .stays { grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); }
+    .list { max-width: none; columns: 2; column-gap: 56px; }
+    .list li { break-inside: avoid; }
+    .dest-links { max-width: none; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); }
+  }
+}

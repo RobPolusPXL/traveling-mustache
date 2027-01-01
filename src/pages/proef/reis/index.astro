@@ -1,0 +1,8 @@
+---
+import Base from "../../../layouts/Base.astro";
+import TripPageBreed from "../../../components/proef/TripPageBreed.astro";
+import BreedKeuze from "../../../components/proef/BreedKeuze.astro";
+import { trips } from "../../../lib/data";
+const t = trips.find((x) => x.slug === "bosnie-juni-2026")!;
+---
+<Base title={`Proef: ${t.title}`} description="Proefversie." path="proef/reis/" noindex><article id="trip"><TripPageBreed t={t} /></article><BreedKeuze /></Base>
