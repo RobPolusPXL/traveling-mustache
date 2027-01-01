@@ -8,18 +8,14 @@
   body.breed {
     --max: min(86vw, 2300px);
     --kaart: calc((min(86vw, 2300px) - 48px - 5 * 20px) / 6); /* zes kaarten naast elkaar */
-    font-size: 20px;
 
     /* kop en openingsfoto */
     .hero { height: min(88vh, 1150px); }
     .hero.short { height: min(70vh, 900px); }
-    .intro { font-size: 22px; }
-    .tips li, .plist > div, .fact span { font-size: 18px; }
 
     /* rijen kaarten: ze vullen samen de rij */
     .cont-track { gap: 20px; }
     .cont-track .place { flex: 1 0 var(--kaart); aspect-ratio: auto; height: 470px; }
-    .place p { font-size: 17px; }
     #bestemmingen { display: flex; flex-wrap: wrap; gap: 34px 20px; }
     #bestemmingen > :is(.block-head, .soon-list) { flex: 0 0 100%; }
     #bestemmingen > .block-head { padding-bottom: 0; }
