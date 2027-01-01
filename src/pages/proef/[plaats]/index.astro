@@ -1,0 +1,16 @@
+---
+// Kopie van een echte plaatspagina om iets op uit te proberen.
+import Base from "../../../layouts/Base.astro";
+import PlacePage from "../../../components/place/PlacePage.astro";
+import LijnKeuze from "../../../components/proef/LijnKeuze.astro";
+import { proefPaginas } from "../../../lib/proef";
+
+export function getStaticPaths() {
+  return proefPaginas.map(({ a }) => ({ params: { plaats: a.slug } }));
+}
+const { c, a } = proefPaginas.find((x) => x.a.slug === Astro.params.plaats)!;
+---
+<Base title={`Proef: ${a.t}`} description={`Proefversie van ${a.t}.`} path={`proef/${a.slug}/`} hasHero={!!a.hero} noindex>
+  <article id="country"><PlacePage c={c} a={a} /></article>
+  <LijnKeuze />
+</Base>
