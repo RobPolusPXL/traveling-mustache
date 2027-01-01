@@ -29,8 +29,7 @@
     #map { height: min(74vh, 1000px); }
 
     /* land */
-    .c-body { grid-template-columns: minmax(0, 1fr) 480px; }
-    .c-body .intro { columns: 2; column-gap: 56px; }
+    .c-body { grid-template-columns: minmax(0, 1200px) 480px; justify-content: space-between; }
     /* vluchten: elk vak zo hoog als zijn inhoud, een lange lijst krijgt een breder vak met twee kolommen */
     .getthere { display: flex; align-items: flex-start; }
     .gt { flex: 1 1 0; }
