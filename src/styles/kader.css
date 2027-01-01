@@ -1,12 +1,11 @@
 /* Gekleurde tekstvakken: tip, gouden tip, mening, waarschuwing, anekdote en "ter info".
-   Elk soort heeft eigen kleuren, de vorm is overal gelijk. Op gsm is de lijn dunner. */
-.kader { margin: 28px 0 0; padding: 18px 22px; border-radius: 14px; border-left: 4px solid var(--lijn); background: var(--vlak); color: var(--tekst); }
-@media (max-width: 700px) { .kader { border-left-width: 2px; } }
-.kader-waarschuwing { --vlak: #fdecea; --lijn: #c0392b; --kop: #c0392b; --tekst: #5c1a14; }
-.kader-anekdote, .info { --vlak: #e9edf1; --lijn: #2e3237; --kop: #475d73; --tekst: #1c2833; }
-.kader-goud { --vlak: #fbf3d0; --lijn: #d4a017; --kop: #8a6508; --tekst: #3b2c05; }
-.kader-mening { --vlak: #fbe6d4; --lijn: #b4440a; --kop: #8a3306; --tekst: #3a1604; }
-.tips { --vlak: #e2f0ec; --lijn: #0f766e; --kop: #0a4f49; --tekst: #12302c; }
+   Elk soort heeft eigen kleuren, de vorm is overal gelijk. Zonder rand of lijn. */
+.kader { margin: 28px 0 0; padding: 18px 22px; border-radius: 14px; background: var(--vlak); color: var(--tekst); }
+.kader-waarschuwing { --vlak: #fdecea; --kop: #c0392b; --tekst: #5c1a14; }
+.kader-anekdote, .info { --vlak: #e9edf1; --kop: #475d73; --tekst: #1c2833; }
+.kader-goud { --vlak: #fbf3d0; --kop: #8a6508; --tekst: #3b2c05; }
+.kader-mening { --vlak: #fbe6d4; --kop: #8a3306; --tekst: #3a1604; }
+.tips { --vlak: #e2f0ec; --punt: #0f766e; --kop: #0a4f49; --tekst: #12302c; }
 
 .kader > b, .tips::before { display: block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--kop); margin-bottom: 4px; }
 .kader > p { margin: 0; line-height: 1.55; }
@@ -24,7 +23,7 @@
 .tips::before { content: "Tip"; }
 .tips li { font-size: 16px; line-height: 1.5; padding: 3px 0; }
 .tips.multi li { list-style: disc; margin-left: 20px; padding-left: 4px; }
-.tips.multi li::marker { color: var(--lijn); }
+.tips.multi li::marker { color: var(--punt); }
 .day .tips, .block > .tips { margin-top: 26px; }
 
 /* "ter info" tussen de foto's */
