@@ -1,4 +1,4 @@
-/* Brede schermen (34 inch), vanaf 2200 px. .breed: home en landen. .verhaal: plaatsen en reizen.
+/* Brede schermen (34 inch), vanaf 2200 px. .breed: home en landen. .verhaal: plaatsen en reizen. .zigzag: reis met de dagen om beurten links en rechts.
    Zonder die klasse of op een smaller scherm doet het omhulsel .b-beeld niets. */
 .hike-gal > .b-beeld { display: contents; }
 /* op gsm krijgt enkel de allereerste foto van een galerij een andere vorm, niet de eerste van elk stuk */
@@ -62,5 +62,36 @@
     /* één foto: zoals nu, op tekstbreedte en niet te hoog */
     .b-alleen figure:first-child .photo { aspect-ratio: max(var(--r), 1.7778); }
     .gal-text { margin: 44px 0 0; }
+  }
+
+  /* reis, zigzag: dag 1 links, dag 2 rechts, dag 3 links ... Elke dag loopt over twee rijen,
+     zodat de volgende al begint terwijl de vorige nog bezig is. De dagen zelf blijven zoals ze zijn. */
+  body.zigzag .days {
+    --band: min(90vw, 2460px);
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 100px; align-items: start;
+    margin-inline: calc((100% - var(--band)) / 2);
+    .day { grid-row-end: span 2; border-top: 0; padding: 0 0 72px; }
+    .day:nth-child(odd) { grid-column: 1; }
+    .day:nth-child(even) { grid-column: 2; }
+    .day:nth-child(1) { grid-row-start: 1; }
+    .day:nth-child(2) { grid-row-start: 2; }
+    .day:nth-child(3) { grid-row-start: 3; }
+    .day:nth-child(4) { grid-row-start: 4; }
+    .day:nth-child(5) { grid-row-start: 5; }
+    .day:nth-child(6) { grid-row-start: 6; }
+    .day:nth-child(7) { grid-row-start: 7; }
+    .day:nth-child(8) { grid-row-start: 8; }
+    .day:nth-child(9) { grid-row-start: 9; }
+    .day:nth-child(10) { grid-row-start: 10; }
+    .day:nth-child(11) { grid-row-start: 11; }
+    .day:nth-child(12) { grid-row-start: 12; }
+    .day:nth-child(13) { grid-row-start: 13; }
+    .day:nth-child(14) { grid-row-start: 14; }
+    .day:nth-child(15) { grid-row-start: 15; }
+    .day:nth-child(16) { grid-row-start: 16; }
+    .day:nth-child(17) { grid-row-start: 17; }
+    .day:nth-child(18) { grid-row-start: 18; }
+    .day:nth-child(19) { grid-row-start: 19; }
+    .day:nth-child(20) { grid-row-start: 20; }
   }
 }

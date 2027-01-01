@@ -2,9 +2,9 @@
 // Enkel voor de proefpagina's: wissel tussen de huidige en de brede indeling, en ga naar de andere proefpagina's.
 import "../../styles/breed.css";
 import { u } from "../../lib/util";
-interface Props { klasse?: "breed" | "verhaal" }
+interface Props { klasse?: "breed" | "verhaal" | "zigzag" }
 const { klasse = "breed" } = Astro.props;
-const PAGINAS = { Home: "proef/", Land: "proef/land/", Plaats: "proef/plaats/", Reis: "proef/reis/" };
+const PAGINAS = { Home: "proef/", Land: "proef/land/", Plaats: "proef/plaats/", Reis: "proef/reis/", "Reis zigzag": "proef/zigzag/" };
 const hier = Astro.url.pathname.replace(/\/?$/, "/");
 ---
 <div class="proef-balk" data-klasse={klasse}>
