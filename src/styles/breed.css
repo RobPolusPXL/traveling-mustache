@@ -1,4 +1,9 @@
-/* Brede schermen (34 inch), vanaf 2200 px. .breed: home en landen. .groter: plaatsen en reizen. */
+/* Brede schermen (34 inch), vanaf 2200 px. .breed: home en landen. .verhaal: plaatsen en reizen.
+   Zonder die klasse of op een smaller scherm doet het omhulsel .b-beeld niets. */
+.hike-gal > .b-beeld { display: contents; }
+/* op gsm krijgt enkel de allereerste foto van een galerij een andere vorm, niet de eerste van elk stuk */
+@media (max-width: 700px) { .gal-text ~ .b-beeld > figure:first-child:not(.sp6, .tall, .fill, .nat) .photo { aspect-ratio: 4 / 3; } }
+
 @media (min-width: 2200px) {
   body.breed {
     --max: min(86vw, 2300px);
@@ -42,11 +47,21 @@
     .gallery { grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); }
   }
 
-  /* plaats en reis: exact dezelfde indeling, alles evenredig groter (1180 wordt 1500 px) */
-  body.groter {
-    --schaal: 1.27;
-    main .wrap { zoom: var(--schaal); }
-    :is(.site-head, footer) .wrap { max-width: calc(1180px * var(--schaal)); padding-inline: calc(24px * var(--schaal)); }
-    .hero.short { height: min(70vh, 900px); }
+  /* plaats en reis: tekst en volgorde blijven zoals ze zijn, enkel een reeks foto's gebruikt de extra breedte */
+  body.verhaal {
+    --band: min(86vw, 2000px);
+    .hike-gal { display: block; }
+    .b-beeld {
+      display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin-block: 30px;
+      figure { flex: none; width: calc((100% - var(--n) * 12px) * var(--d) - .05px); }
+      figure:is(*, .sp6, .tall, .fill, .nat, :first-child) .photo { aspect-ratio: var(--r); height: auto; }
+      .photo img { height: 100%; }
+      video { aspect-ratio: var(--r); }
+      figure.strava-cell { aspect-ratio: 16 / 9; }
+    }
+    .b-breed { margin-inline: calc((100% - var(--band)) / 2); }
+    /* één foto: zoals nu, op tekstbreedte en niet te hoog */
+    .b-alleen figure:first-child .photo { aspect-ratio: max(var(--r), 1.7778); }
+    .gal-text { margin: 44px 0 0; }
   }
 }

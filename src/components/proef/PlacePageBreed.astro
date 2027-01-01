@@ -1,0 +1,92 @@
+---
+// Inhoud van een plaatspagina.
+import Hero from "../ui/Hero.astro";
+import Figure from "../ui/Figure.astro";
+import PlaceCard from "../ui/PlaceCard.astro";
+import Kader from "../ui/Kader.astro";
+import Snorren from "../ui/Snorren.astro";
+import Facts from "../ui/Facts.astro";
+import Tips from "../ui/Tips.astro";
+import Arrow from "../ui/Arrow.astro";
+import GalleryBreed from "./GalleryBreed.astro";
+import type { Land, Plaats } from "../../lib/data";
+import { SIZES } from "../../lib/sizes";
+import { u, excerpt, kaartRaster, rich } from "../../lib/util";
+
+interface Props { c: Land; a: Plaats }
+const { c, a } = Astro.props;
+const i = c.places.indexOf(a);
+const prev = c.places[i - 1], next = c.places[i + 1];
+const stad = c.places.find((x) => x.city && x.t === a.in);
+const inDeStad = a.city ? c.places.filter((x) => x.in === a.t) : [];
+const waarschuwingen = a.warn.map(({ label, h, p }) => ({ label, titel: h, p: p ? [p] : [] }));
+---
+{a.hero && (
+  <section class="hero short place-hero">
+    <Hero photo={a.hero} label={c.name} title={a.t} text={a.text} />
+  </section>
+)}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Kruimelpad">
+    <a href={u("#bestemmingen")}>Bestemmingen</a> › <a href={c.href}>{c.name}</a> ›{" "}
+    {stad && <Fragment><a href={stad.href}>{stad.t}</a> › </Fragment>}<span>{a.t}</span>
+  </nav>
+
+  {!a.hero && (
+    <div class="s-head">
+      <span class="label">{c.name}</span>
+      <h1>{a.t}</h1>
+      {a.text && <p class="s-lead">{a.text}</p>}
+    </div>
+  )}
+
+  {!a.ok && <p class="concept-note">Concept: dit is nog niet bevestigd.</p>}
+
+  {a.body.length > 0 && (
+    <div class="s-body">
+      {a.body.map((b) => "box" in b
+        ? <Kader soort="anekdote" label={b.label} p={b.p} />
+        : <Fragment><h2>{b.h}</h2>{b.p.map((p) => <p set:html={rich(p)} />)}</Fragment>)}
+    </div>
+  )}
+
+  {inDeStad.length > 0 && (
+    <div class="places city-places" data-n={kaartRaster(inDeStad.length)}>
+      {inDeStad.map((p) => <PlaceCard href={p.href} photo={p.photos[0]} title={p.t} text={p.text && excerpt(p.text, 90)} />)}
+    </div>
+  )}
+
+  {waarschuwingen.length > 1
+    ? <div class="warn-row">{waarschuwingen.map((w) => <Kader soort="waarschuwing" {...w} />)}</div>
+    : waarschuwingen.map((w) => <Kader soort="waarschuwing" {...w} />)}
+  {a.goldTip && <Kader soort="goud" {...a.goldTip} />}
+  {a.mening && <Kader soort="mening" id="mening" p={a.mening.p}><Snorren score={a.mening.score} /></Kader>}
+
+  {a.gallery.length > 0
+    ? <GalleryBreed items={a.gallery} embed={a.stravaEmbed} frame={a.frameHtml} />
+    : !a.city && <div class:list={["s-photos", { two: a.photos.length === 2 }]}>{a.photos.map((g) => <Figure g={g} sizes={a.photos.length === 2 ? SIZES.tweeFotos : SIZES.vol} />)}</div>}
+
+  {a.story.map((s) => <Kader soort="anekdote" {...s} />)}
+
+  {a.practical.length > 0 && <div class="s-practical"><h2>Praktisch</h2><Facts items={a.practical} /></div>}
+
+  {a.tips.length > 0 && <Tips items={a.tips} />}
+
+  {a.related && (
+    <div class="s-more">
+      <h2>{a.related.q}</h2>
+      <div class="s-nav">
+        {a.related.links.map((l) => <a class="prev" href={l.href}><small>{l.small}</small><b>{l.b}</b></a>)}
+      </div>
+    </div>
+  )}
+
+  <div class="s-more">
+    <h2>Meer in {c.name}</h2>
+    <div class="s-nav">
+      {prev && <a class="prev" href={prev.href}><small>Vorige</small><b>{prev.t}</b></a>}
+      {next && <a class="next" href={next.href}><small>Volgende</small><b>{next.t}</b></a>}
+    </div>
+    <a class="back" href={c.href}><Arrow /> Terug naar {c.name}</a>
+  </div>
+</div>

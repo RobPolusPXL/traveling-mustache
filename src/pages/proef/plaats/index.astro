@@ -1,9 +1,9 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import PlacePage from "../../../components/place/PlacePage.astro";
+import PlacePageBreed from "../../../components/proef/PlacePageBreed.astro";
 import BreedKeuze from "../../../components/proef/BreedKeuze.astro";
 import { countries } from "../../../lib/data";
 const c = countries.find((x) => x.slug === "polen")!;
 const a = c.places.find((x) => x.slug === "energylandia")!;
 ---
-<Base title={`Proef: ${a.t}`} description="Proefversie." path="proef/plaats/" hasHero={!!a.hero} noindex><article id="country"><PlacePage c={c} a={a} /></article><BreedKeuze klasse="groter" /></Base>
+<Base title={`Proef: ${a.t}`} description="Proefversie." path="proef/plaats/" hasHero={!!a.hero} noindex><article id="country"><PlacePageBreed c={c} a={a} /></article><BreedKeuze klasse="verhaal" /></Base>
