@@ -1,5 +1,5 @@
 ---
-// De stippellijn op een plaatspagina: loopt langs elk stuk, in leesvolgorde. Wordt getekend op basis van de echte posities.
+// De stippellijn op een plaats- of reispagina: loopt langs elk stuk, in leesvolgorde. Wordt getekend op basis van de echte posities.
 ---
 <svg class="reislijn" aria-hidden="true"><path /><g></g></svg>
 <script>
@@ -33,8 +33,9 @@
     const rijen = [...weg.querySelectorAll<HTMLElement>(".weg-rij")].sort((p, q) => p.offsetTop - q.offsetTop);
     rijen.forEach((rij, i) => {
       const r = vak(rij);
-      const stukken = [...rij.children].map((s) => ({ vak: vak(s), kop: s.querySelector("h2") }));
+      const stukken = [...rij.children].map((s) => ({ vak: vak(s), kop: s.querySelector("h2, h3") }));
       if (rij.classList.contains("duo")) {
+        if (i === 0) start(midden, r.t - 50);
         stukken.forEach(({ vak: v, kop }, k) => {
           const links = k === 0;
           const hx = links ? v.r + AFSTAND : v.l - AFSTAND;

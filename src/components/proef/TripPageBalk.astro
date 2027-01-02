@@ -5,12 +5,15 @@ import Section from "../ui/Section.astro";
 import Photo from "../ui/Photo.astro";
 import ReisBalk from "./ReisBalk.astro";
 import Arrow from "../ui/Arrow.astro";
+import Reislijn from "./Reislijn.astro";
 import TripDay from "../trip/TripDay.astro";
 import type { Reis } from "../../lib/data";
 import { SIZES } from "../../lib/sizes";
 
-interface Props { t: Reis }
-const { t } = Astro.props;
+// weg: dag per dag met een reislijn; [1, 2] = links en rechts iets lager, [7] = in het midden
+interface Props { t: Reis; weg?: number[][] }
+const { t, weg } = Astro.props;
+if (weg && weg.flat().join() !== t.days.map((_, i) => i + 1).join()) throw new Error(`Reislijn van ${t.title}: elke dag moet er precies één keer in staan, in volgorde`);
 const bezocht = t.period.match(/[a-z]+ \d{4}$/)![0]; // maand en jaar
 ---
 <section class="hero short">
@@ -40,7 +43,9 @@ const bezocht = t.period.match(/[a-z]+ \d{4}$/)![0]; // maand en jaar
     <nav class="day-index" aria-label="Dagen">
       {t.days.map((d, i) => <a href={`${t.href}#dag-${i + 1}`}><b>{i + 1}</b><span>{d.title}</span></a>)}
     </nav>
-    <div class="days">{t.days.map((d, i) => <TripDay d={d} nr={i + 1} />)}</div>
+    {weg
+      ? <div class="days weg"><Reislijn />{weg.map((rij, plek) => <div class:list={["weg-rij", rij.length > 1 ? "duo" : "midden"]} style={`--plek:${plek}`}>{rij.map((nr) => <TripDay d={t.days[nr - 1]} nr={nr} />)}</div>)}</div>
+      : <div class="days">{t.days.map((d, i) => <TripDay d={d} nr={i + 1} />)}</div>}
   </Section>
 
   {t.stays.length > 0 && (

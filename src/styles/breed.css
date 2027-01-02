@@ -1,13 +1,9 @@
-/* Brede schermen (34 inch), vanaf 2200 px. .breed: home en landen. .verhaal: plaatsen en reizen. .naast en .reiskader: reis. .lijn: plaats.
-   Zonder die klasse of op een smaller scherm doet het omhulsel .b-beeld niets. */
-.hike-gal > .b-beeld { display: contents; }
+/* Brede schermen (34 inch), vanaf 2200 px. .breed: home en landen. .naast en .reiskader: reis per twee. .daglijn: reis met reislijn. .lijn: plaats. */
 .reis-balk { display: none; }
 .weg, .weg-rij, .weg-stuk { display: contents; }
 .reislijn { display: none; }
 .hike-gal.vervolg { margin-top: 12px; }
 @media (max-width: 700px) { .hike-gal.vervolg { margin-top: 8px; } }
-/* op gsm krijgt enkel de allereerste foto van een galerij een andere vorm, niet de eerste van elk stuk */
-@media (max-width: 700px) { .gal-text ~ .b-beeld > figure:first-child:not(.sp6, .tall, .fill, .nat) .photo { aspect-ratio: 4 / 3; } }
 
 @media (min-width: 2200px) {
   body.breed {
@@ -51,27 +47,9 @@
     .gallery { grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); }
   }
 
-  /* plaats en reis: tekst en volgorde blijven zoals ze zijn, enkel een reeks foto's gebruikt de extra breedte */
-  body.verhaal {
-    --band: min(86vw, 2000px);
-    .hike-gal { display: block; }
-    .b-beeld {
-      display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin-block: 30px;
-      figure { flex: none; width: calc((100% - var(--n) * 12px) * var(--d) - .05px); }
-      figure:is(*, .sp6, .tall, .fill, .nat, :first-child) .photo { aspect-ratio: var(--r); height: auto; }
-      .photo img { height: 100%; }
-      video { aspect-ratio: var(--r); }
-      figure.strava-cell { aspect-ratio: 16 / 9; }
-    }
-    .b-breed { margin-inline: calc((100% - var(--band)) / 2); }
-    /* één foto: zoals nu, op tekstbreedte en niet te hoog */
-    .b-alleen figure:first-child .photo { aspect-ratio: max(var(--r), 1.7778); }
-    .gal-text { margin: 44px 0 0; }
-  }
-
   /* reis, twee dagen per breedte: .naast met een balk onder de foto, .reiskader met de inleiding in het kader.
      Kop, voet en alle andere onderdelen zijn even breed en volgen dezelfde twee kolommen. De dagen zelf blijven zoals ze zijn. */
-  body:is(.naast, .reiskader) {
+  body:is(.naast, .reiskader, .daglijn) {
     --tussen: 100px;
     --max: calc(min(90vw, 2460px) + 48px);
     .day { border-top: 0; padding: 0; }
@@ -111,7 +89,7 @@
     .facts-strip > .kader-tekst + div { border-left: 0; }
   }
   /* kader: links de inleiding met de route, rechts de vier gegevens, elk in het midden van hun vak */
-  body.reiskader {
+  body:is(.reiskader, .daglijn) {
     .c-body { display: none; }
     .reis-balk .facts-strip {
       display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 0;
@@ -126,7 +104,7 @@
 
   /* plaats met een reislijn: links, rechts iets lager, of in het midden; een stippellijn toont de leesrichting.
      Een stuk is ongeveer even breed als op de gewone pagina, letters en foto's blijven zoals ze zijn */
-  body.lijn {
+  body:is(.lijn, .daglijn) {
     --tussen: 220px;
     --max: calc(min(90vw, 2460px) + 48px);
     --stuk: 1132px;
@@ -144,4 +122,5 @@
     .duo > :nth-child(2) { margin-top: 240px; }
     .s-more:first-of-type { margin-top: 110px; }
   }
+  body.daglijn .day-index { margin-bottom: 0; }
 }
