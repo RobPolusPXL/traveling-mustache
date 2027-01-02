@@ -22,6 +22,7 @@ export default {
     "Zator",
     "Oświęcim"
   ],
+  "indeling": [[1, 2], [3, 4], [5, 6], 7, 8],
   "days": [
     {
       "title": "Reisdag en het Boomkruinenpad",

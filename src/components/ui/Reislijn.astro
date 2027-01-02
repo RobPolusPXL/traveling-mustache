@@ -31,6 +31,7 @@
     };
 
     const rijen = [...weg.querySelectorAll<HTMLElement>(".weg-rij")].sort((p, q) => p.offsetTop - q.offsetTop);
+    const laatste = rijen.length - 1; // de lijn eindigt bij de laatste halte
     rijen.forEach((rij, i) => {
       const r = vak(rij);
       const stukken = [...rij.children].map((s) => ({ vak: vak(s), kop: s.querySelector("h2, h3") }));
@@ -55,14 +56,16 @@
             d += `M${vak(tekst).r + 24} ${hy}H${hx}`;
           }
         });
+        if (i === laatste) return;
         slinger(r.b, 46);
         naar(midden, r.b + 40);
       } else {
         const top = r.t - AFSTAND;
         if (i === 0) start(midden, top); else naar(midden, top);
         haltes.push([midden, top]);
+        if (i === laatste) return;
         if (rij.classList.contains("paar")) naar(midden, r.b);
-        else if (i < rijen.length - 1) start(midden, r.b + 14);
+        else start(midden, r.b + 14);
       }
     });
     svg.querySelector("path")!.setAttribute("d", d);

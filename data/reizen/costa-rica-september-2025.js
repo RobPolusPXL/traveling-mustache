@@ -10,6 +10,7 @@ export default {
   intro:
     "Veertien nachten Costa Rica met een huurauto. We begonnen aan de Stille Oceaan bij Manuel Antonio, reden de bergen in naar Monteverde, bleven vier nachten bij de vulkaan Arenal in La Fortuna en sloten af aan de Caraïbische kust.",
   route: ["Frankfurt", "San José", "Manuel Antonio", "Monteverde", "La Fortuna", "Playa Cocles", "San José", "Frankfurt"],
+  indeling: [1, [2, 3], [4, 5], [6, 7], [8, 9], [10, 11], [12, 13]],
   days: [
     {
       title: "Naar Costa Rica", date: "4 – 5 september",

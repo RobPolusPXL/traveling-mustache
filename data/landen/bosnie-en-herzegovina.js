@@ -53,6 +53,7 @@ export default {
   activities: [
     {
       t: "Mostar: de oude stad en de Stari Most",
+      indeling: ["inleiding", [0, 1], 2, "mening", "tips"],
       text: "De beroemde brug is 's avonds mooi verlicht, de oude stad zit vol terrasjes langs de Neretva.",
       ok: true,
       photos: [{ src: "images/bosnie-en-herzegovina/mostar-brug-bij-nacht.webp", alt: "De Stari Most verlicht bij nacht", caption: "Mostar bij nacht" }, { src: "images/bosnie-en-herzegovina/mostar-rivier-zonsondergang.webp", alt: "Zonsondergang boven de Neretva en de oude stad van Mostar" }],
@@ -64,6 +65,7 @@ export default {
     },
     {
       t: "Kravice-watervallen",
+      indeling: ["inleiding", 0, [1, 2], 3, "mening", "tips"],
       text: "Een dagtrip vanuit Mostar.",
       ok: true,
       photos: [{ src: "images/bosnie-en-herzegovina/kravice-watervallen.webp", alt: "De Kravice-watervallen met een meertje eronder" }, { src: "images/bosnie-en-herzegovina/kravice-zwemmen.webp", alt: "Zwemmers voor een brede waterval van Kravice" }],
@@ -75,6 +77,7 @@ export default {
     },
     {
       t: "Koćuša",
+      indeling: ["inleiding", [0, 1], 2, "tips"],
       text: "De rustige kleine broer van Kravice, een uurtje of twee waard.",
       ok: true,
       photos: [{"src": "images/bosnie-en-herzegovina/kocusa-waterval.webp", "alt": "De Koćuša-waterval"}, {"src": "images/bosnie-en-herzegovina/kocusa-waterval-breed.webp", "alt": "De Koćuša-waterval in het late licht"}],
@@ -85,6 +88,7 @@ export default {
     },
     {
       t: "Via ferrata Fortica in Mostar",
+      indeling: ["inleiding", "waarschuwing", 0, 1, 2, "tips"],
       text: "Steil en pittig, met onder meer een hangbrug. Materiaal huur je ter plaatse, een gids is niet verplicht.",
       ok: true,
       photos: [{ src: "images/bosnie-en-herzegovina/fortica-via-ferrata-hangbrug.webp", alt: "Klimmer op de hangbrug van de via ferrata aan de Fortica" }, { src: "images/bosnie-en-herzegovina/fortica-via-ferrata-wand.webp", alt: "Klimmer op een steile rotswand van de via ferrata" }],
@@ -97,6 +101,7 @@ export default {
     },
     {
       t: "Počitelj",
+      indeling: ["inleiding", 0, [1, 2], [3, 4], "tips"],
       text: "Een stenen dorpje met fort en moskee boven de Neretva.",
       ok: true,
       photos: [{ src: "images/bosnie-en-herzegovina/pocitelj-fort-en-dorp.webp", alt: "Het fort van Počitelj tussen de bomen" }, { src: "images/bosnie-en-herzegovina/pocitelj-moskee-en-klokkentoren.webp", alt: "Moskee en klokkentoren van Počitelj" }],
@@ -107,6 +112,7 @@ export default {
     },
     {
       t: "Kulen Vakuf",
+      indeling: ["inleiding", [0, 1], 2, "tips"],
       text: "Een rustig dorp aan de Una, onze basis voor het tweede deel.",
       ok: true,
       photos: [{ src: "images/bosnie-en-herzegovina/kulen-vakuf-tuin-aan-de-una.webp", alt: "Tuin met hangmat aan de Una in Kulen Vakuf" }, { src: "images/bosnie-en-herzegovina/kulen-vakuf-bosnische-koffie.webp", alt: "Bosnische koffie op een houten tafel" }],
@@ -117,6 +123,7 @@ export default {
     },
     {
       t: "Štrbački buk",
+      indeling: ["inleiding", [0, 1], 2, "tips"],
       text: "De grote waterval op de Una. We hadden prachtig weer.",
       ok: true,
       photos: [{ src: "images/bosnie-en-herzegovina/martin-brod-waterval.webp", alt: "De Štrbački buk, een brede waterval op de Una" }, { src: "images/bosnie-en-herzegovina/una-boot-turkoois-water.webp", alt: "Houten boot op het turkooisgroene water van de Una" }],
@@ -127,6 +134,7 @@ export default {
     },
     {
       t: "Raften op de Una",
+      indeling: ["inleiding", [0, 1], "tips"],
       text: "Een dag raften onder de Štrbački buk, met een sprong van de rots.",
       ok: true,
       photos: [{ "src": "images/bosnie-en-herzegovina/raften-stroomversnelling.webp", "alt": "Een raftboot in de stroomversnellingen van de Una" }, { "src": "images/bosnie-en-herzegovina/raften-onder-de-waterval.webp", "alt": "De groep onder de Štrbački buk" }],
@@ -138,6 +146,7 @@ export default {
     },
     {
       t: "Martin Brod",
+      indeling: ["inleiding", [0, 1], "tips"],
       text: "Watervallen aan de Una, mooi in het avondlicht.",
       ok: true,
       photos: [{ src: "images/bosnie-en-herzegovina/strbacki-buk.webp", alt: "Waterval bij Martin Brod" }, { src: "images/bosnie-en-herzegovina/martin-brod-rivier-avond.webp", alt: "De Una bij Martin Brod in het avondlicht" }],

@@ -12,6 +12,6 @@ const c = countries.find((x) => x.slug === Astro.params.land)!;
 const a = c.places.find((x) => x.slug === Astro.params.plaats)!;
 const description = excerpt(a.text ?? c.tagline ?? c.intro ?? a.t, 155);
 ---
-<Base title={`${a.t} · ${c.name}`} description={description} path={`bestemmingen/${c.slug}/${a.slug}/`} hasHero={!!a.hero} image={a.hero ?? a.photos[0]}>
+<Base title={`${a.t} · ${c.name}`} description={description} path={`bestemmingen/${c.slug}/${a.slug}/`} hasHero={!!a.hero} image={a.hero ?? a.photos[0]} soort="plaats">
   <article id="country"><PlacePage c={c} a={a} /></article>
 </Base>

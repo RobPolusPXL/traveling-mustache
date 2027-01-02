@@ -16,9 +16,10 @@ interface Props {
   path: string; // pad binnen de site, bv. "bestemmingen/bahamas/" (leeg voor de homepage)
   hasHero?: boolean; // de kop ligt over de openingsfoto
   noindex?: boolean;
+  soort?: "overzicht" | "plaats" | "reis"; // indeling op brede schermen (styles/breed.css); overzicht = homepage en landen
   image?: { src: string; alt: string }; // foto bij delen (og:image), zoals in de data: images/...
 }
-const { title, description, path, hasHero = true, noindex = false, image = HOME_IMAGE } = Astro.props;
+const { title, description, path, hasHero = true, noindex = false, soort, image = HOME_IMAGE } = Astro.props;
 const volledigeTitel = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
 const canonical = new URL(u(path), Astro.site).href;
 const { width, height } = fotomaat(image.src);
@@ -48,7 +49,7 @@ const { width, height } = fotomaat(image.src);
   <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={bricolage} as="font" type="font/woff2" crossorigin>
 </head>
-<body class:list={{ "has-hero": hasHero }}>
+<body class:list={[soort, { "has-hero": hasHero }]}>
   <a class="skip" href="#inhoud">Naar de inhoud</a>
   <Header hasHero={hasHero} />
   <main id="inhoud" tabindex="-1"><slot /></main>

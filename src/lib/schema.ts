@@ -16,6 +16,10 @@ const lijst = <T extends z.ZodType>(s: T) => z.array(s).default([]);
 const eenOfMeer = <T extends z.ZodType>(s: T) => z.preprocess((x) => (x === undefined || Array.isArray(x) ? x : [x]), lijst(s));
 const sleutelVan = <T extends object>(o: T) => z.enum(Object.keys(o) as [Extract<keyof T, string>]);
 
+// brede schermen: stukken of dagen van boven naar onder (zie data/README.md)
+const stuk = z.union([z.enum(["inleiding", "plaatsen", "waarschuwing", "goud", "mening", "fotos", "verhaal", "praktisch", "tips"]), z.number().int().min(0)]);
+const dag = z.number().int().min(1);
+
 const afbeelding = z.string().startsWith("images/");
 const pin = z.tuple([z.number(), z.number()]);
 const tijdzone = z.string().refine((tz) => {
@@ -76,6 +80,7 @@ const activiteit = z.strictObject({
     q: tekst,
     links: z.array(z.strictObject({ c: tekst, s: tekst.optional(), small: tekst, b: tekst })),
   }).optional(),
+  indeling: z.array(z.union([stuk, z.tuple([stuk, stuk]), z.strictObject({ midden: z.tuple([stuk, stuk]) })])).optional(),
   sources: lijst(z.strictObject({ t: tekst, url })), // alleen ter info, komt niet op de site
 });
 
@@ -126,6 +131,7 @@ export const reisSchema = z.strictObject({
     title: tekst, date: tekst, temp: z.number().nullable().default(null), text: alinea,
     places: lijst(tekst), tips: lijst(tekst), photos: lijst(foto),
   })),
+  indeling: z.array(z.union([dag, z.tuple([dag, dag])])).optional(),
   stays: lijst(z.strictObject({ place: tekst, name: tekst, nights: z.number(), text: tekst, photo: foto.optional(), perNight: tekst.optional() })),
   transport: lijst(z.strictObject({ t: tekst, text: tekst.optional(), ok: z.boolean().default(true) })),
   costPerDay: lijst(z.strictObject({ label: tekst, amount: tekst, sub: z.string() })),

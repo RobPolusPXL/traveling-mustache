@@ -1,5 +1,5 @@
 ---
-// Inhoud van een plaatspagina.
+// Inhoud van een plaatspagina. Met "indeling" in de data staan de stukken op brede schermen links, rechts en in het midden, met een reislijn.
 import Hero from "../ui/Hero.astro";
 import Figure from "../ui/Figure.astro";
 import PlaceCard from "../ui/PlaceCard.astro";
@@ -9,7 +9,10 @@ import Facts from "../ui/Facts.astro";
 import Tips from "../ui/Tips.astro";
 import Arrow from "../ui/Arrow.astro";
 import Gallery from "./Gallery.astro";
+import Reislijn from "../ui/Reislijn.astro";
+import type { GalerijItem } from "../../lib/schema";
 import type { Land, Plaats } from "../../lib/data";
+import { maakRijen, type Stuk } from "../../lib/indeling";
 import { SIZES } from "../../lib/sizes";
 import { u, excerpt, kaartRaster, rich } from "../../lib/util";
 
@@ -20,6 +23,20 @@ const prev = c.places[i - 1], next = c.places[i + 1];
 const stad = c.places.find((x) => x.city && x.t === a.in);
 const inDeStad = a.city ? c.places.filter((x) => x.in === a.t) : [];
 const waarschuwingen = a.warn.map(({ label, h, p }) => ({ label, titel: h, p: p ? [p] : [] }));
+
+// per tekst de foto's die erbij horen
+const galerij: GalerijItem[][] = [];
+for (const x of a.gallery) {
+  if (!galerij.length || x.section) galerij.push([]);
+  galerij.at(-1)!.push(x);
+}
+// de stukken in de gewone volgorde; een getal is een tekst in de galerij met de foto's erbij
+const volgorde: Stuk[] = [
+  a.body.length > 0 && "inleiding", inDeStad.length > 0 && "plaatsen", waarschuwingen.length > 0 && "waarschuwing", a.goldTip && "goud", a.mening && "mening",
+  ...galerij.map((_, n) => n), !a.gallery.length && !a.city && a.photos.length > 0 && "fotos",
+  a.story.length > 0 && "verhaal", a.practical.length > 0 && "praktisch", a.tips.length > 0 && "tips",
+].filter((x): x is Stuk => typeof x === "string" || typeof x === "number");
+const rijen = maakRijen(a.indeling ?? volgorde, volgorde, a.t);
 ---
 {a.hero && (
   <section class="hero short place-hero">
@@ -42,35 +59,39 @@ const waarschuwingen = a.warn.map(({ label, h, p }) => ({ label, titel: h, p: p 
 
   {!a.ok && <p class="concept-note">Concept: dit is nog niet bevestigd.</p>}
 
-  {a.body.length > 0 && (
-    <div class="s-body">
-      {a.body.map((b) => "box" in b
-        ? <Kader soort="anekdote" label={b.label} p={b.p} />
-        : <Fragment><h2>{b.h}</h2>{b.p.map((p) => <p set:html={rich(p)} />)}</Fragment>)}
-    </div>
-  )}
-
-  {inDeStad.length > 0 && (
-    <div class="places city-places" data-n={kaartRaster(inDeStad.length)}>
-      {inDeStad.map((p) => <PlaceCard href={p.href} photo={p.photos[0]} title={p.t} text={p.text && excerpt(p.text, 90)} />)}
-    </div>
-  )}
-
-  {waarschuwingen.length > 1
-    ? <div class="warn-row">{waarschuwingen.map((w) => <Kader soort="waarschuwing" {...w} />)}</div>
-    : waarschuwingen.map((w) => <Kader soort="waarschuwing" {...w} />)}
-  {a.goldTip && <Kader soort="goud" {...a.goldTip} />}
-  {a.mening && <Kader soort="mening" id="mening" p={a.mening.p}><Snorren score={a.mening.score} /></Kader>}
-
-  {a.gallery.length > 0
-    ? <Gallery items={a.gallery} embed={a.stravaEmbed} frame={a.frameHtml} />
-    : !a.city && <div class:list={["s-photos", { two: a.photos.length === 2 }]}>{a.photos.map((g) => <Figure g={g} sizes={a.photos.length === 2 ? SIZES.tweeFotos : SIZES.vol} />)}</div>}
-
-  {a.story.map((s) => <Kader soort="anekdote" {...s} />)}
-
-  {a.practical.length > 0 && <div class="s-practical"><h2>Praktisch</h2><Facts items={a.practical} /></div>}
-
-  {a.tips.length > 0 && <Tips items={a.tips} />}
+  <div class={a.indeling ? "weg" : "smal"}>
+    {a.indeling && <Reislijn />}
+    {rijen.map(({ soort, stukken, plek }) => (
+      <div class:list={["weg-rij", soort]} style={`--plek:${plek}`}>
+        {stukken.map((stuk) => (
+          <div class="weg-stuk">
+            {stuk === "inleiding" && (
+              <div class="s-body">
+                {a.body.map((b) => "box" in b
+                  ? <Kader soort="anekdote" label={b.label} p={b.p} />
+                  : <Fragment><h2>{b.h}</h2>{b.p.map((p) => <p set:html={rich(p)} />)}</Fragment>)}
+              </div>
+            )}
+            {stuk === "plaatsen" && (
+              <div class="places city-places" data-n={kaartRaster(inDeStad.length)}>
+                {inDeStad.map((p) => <PlaceCard href={p.href} photo={p.photos[0]} title={p.t} text={p.text && excerpt(p.text, 90)} />)}
+              </div>
+            )}
+            {stuk === "waarschuwing" && (waarschuwingen.length > 1
+              ? <div class="warn-row">{waarschuwingen.map((w) => <Kader soort="waarschuwing" {...w} />)}</div>
+              : waarschuwingen.map((w) => <Kader soort="waarschuwing" {...w} />))}
+            {stuk === "goud" && a.goldTip && <Kader soort="goud" {...a.goldTip} />}
+            {stuk === "mening" && a.mening && <Kader soort="mening" id="mening" p={a.mening.p}><Snorren score={a.mening.score} /></Kader>}
+            {typeof stuk === "number" && <Gallery items={galerij[stuk]} embed={a.stravaEmbed} frame={a.frameHtml} vervolg={stuk > 0} />}
+            {stuk === "fotos" && <div class:list={["s-photos", { two: a.photos.length === 2 }]}>{a.photos.map((g) => <Figure g={g} sizes={a.photos.length === 2 ? SIZES.tweeFotos : SIZES.vol} />)}</div>}
+            {stuk === "verhaal" && a.story.map((s) => <Kader soort="anekdote" {...s} />)}
+            {stuk === "praktisch" && <div class="s-practical"><h2>Praktisch</h2><Facts items={a.practical} /></div>}
+            {stuk === "tips" && <Tips items={a.tips} />}
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
 
   {a.related && (
     <div class="s-more">

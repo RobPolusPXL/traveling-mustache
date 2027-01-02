@@ -31,9 +31,9 @@ Het adres van de site staat in `astro.config.mjs` (`SITE` en `BASE`). Bij een ei
   - `country/`: `CountryPage.astro` en de onderdelen van een landpagina.
   - `place/`: `PlacePage.astro` en `Gallery.astro`.
   - `trip/`: `TripPage.astro` en `TripDay.astro`.
-- `src/lib/`: logica zonder opmaak: `data.ts` (leest de databestanden en zoekt de verwijzingen op), `schema.ts` (vorm van de data), `menu.ts`, `home.ts`, `fotorepos.js` (welke foto's in welke repo staan), `fotomaat.ts` en `sizes.ts` (afmetingen en versies van foto's), `icons.ts`, `tz.ts` (tijdzones), `util.ts`.
+- `src/lib/`: logica zonder opmaak: `data.ts` (leest de databestanden en zoekt de verwijzingen op), `schema.ts` (vorm van de data), `menu.ts`, `home.ts`, `fotorepos.js` (welke foto's in welke repo staan), `fotomaat.ts` en `sizes.ts` (afmetingen en versies van foto's), `indeling.ts` (links, rechts of midden op brede schermen), `icons.ts`, `tz.ts` (tijdzones), `util.ts`.
 - `src/scripts/`: gedrag in de browser, één bestand per onderdeel. Een onderdeel laadt alleen zijn eigen script.
-- `src/styles/`: opmaak, één bestand per onderdeel; `index.css` bepaalt de volgorde. `src/fonts/`: lettertypes.
+- `src/styles/`: opmaak, één bestand per onderdeel; `index.css` bepaalt de volgorde. `breed.css` is de indeling vanaf 2200 px (34 inch). `src/fonts/`: lettertypes.
 - `public/`: bestanden die ongewijzigd meegaan (logo's, vlaggen, landgrenzen, service worker, manifest).
 - `ontwerp/`: originele logobestanden, gaan niet mee online.
 

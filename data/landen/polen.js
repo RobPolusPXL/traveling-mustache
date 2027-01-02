@@ -19,6 +19,7 @@ export default {
   activities: [
     {
       t: "Energylandia",
+      indeling: ["inleiding", "goud", [0, 1], { midden: [2, 3] }, [4, 5], 6, 7, 8, "mening", "tips"],
       park: true,
       pin: [49.9997, 19.4111],
       text: "Het grootste pretpark van Polen, met achtbanen, themagebieden en herfstdecor.",
@@ -33,6 +34,7 @@ export default {
     },
     {
       t: "Western Camp Resort",
+      indeling: ["inleiding", 0, [1, 2], { midden: ["praktisch", "tips"] }],
       text: "Slapen in een huifkar in een Wild West-dorp, vlak bij Energylandia.",
       ok: true,
       photos: [{"src": "images/polen/western-camp-huifkarren.webp", "alt": "Huifkarren van Western Camp"}],
@@ -44,6 +46,7 @@ export default {
     },
     {
       t: "Auschwitz-Birkenau",
+      indeling: ["inleiding", 0, [1, 2], 3, 4, { midden: ["praktisch", "tips"] }],
       text: "Een bezoek aan het voormalige kamp bij Oświęcim: twee delen, op voorhand boeken en best met gids.",
       ok: true,
       photos: [{"src": "images/polen/auschwitz-sporen-naar-de-poort.webp", "alt": "De sporen naar de poort van Birkenau"}],

@@ -1,14 +1,17 @@
-/* Brede schermen (34 inch), vanaf 2200 px. .breed: home en landen. .naast en .reiskader: reis per twee. .daglijn: reis met reislijn. .lijn: plaats. */
+/* Brede schermen (34 inch), vanaf 2200 px. Daaronder verandert dit bestand niets aan de pagina.
+   De klasse op <body> komt uit Base.astro: overzicht (homepage en landen), plaats of reis. */
 .reis-balk { display: none; }
-.weg, .weg-rij, .weg-stuk { display: contents; }
+.weg, .smal, .weg-rij, .weg-stuk { display: contents; }
 .reislijn { display: none; }
 .hike-gal.vervolg { margin-top: 12px; }
 @media (max-width: 700px) { .hike-gal.vervolg { margin-top: 8px; } }
 
 @media (min-width: 2200px) {
-  body.breed {
-    --max: min(86vw, 2300px);
-    --kaart: calc((min(86vw, 2300px) - 48px - 5 * 20px) / 6); /* zes kaarten naast elkaar */
+  /* alle pagina's even breed, zodat kop en voet nergens verspringen */
+  :root { --max: calc(min(90vw, 2460px) + 48px); }
+
+  body.overzicht {
+    --kaart: calc((min(90vw, 2460px) - 5 * 20px) / 6); /* zes kaarten naast elkaar */
     font-size: 20px;
 
     /* kop en openingsfoto */
@@ -47,21 +50,26 @@
     .gallery { grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); }
   }
 
-  /* reis, twee dagen per breedte: .naast met een balk onder de foto, .reiskader met de inleiding in het kader.
-     Kop, voet en alle andere onderdelen zijn even breed en volgen dezelfde twee kolommen. De dagen zelf blijven zoals ze zijn. */
-  body:is(.naast, .reiskader, .daglijn) {
-    --tussen: 100px;
-    --max: calc(min(90vw, 2460px) + 48px);
+  /* reis: de dagen volgen de reislijn (onderaan), alle andere onderdelen dezelfde twee kolommen */
+  body.reis {
     .day { border-top: 0; padding: 0; }
-
-    /* "Onze reis" wordt een balk onder de foto; de inleiding houdt haar breedte en staat in het midden, net als de titel "Dag per dag" */
-    main article > .reis-balk { display: block; }
-    .hero-text { padding-bottom: 92px; }
-    .c-body { display: block; }
-    .c-body > .fact-card { display: none; }
-    .c-body .intro { max-width: 748px; margin-inline: auto; }
-    .route { justify-content: center; }
+    .day-index { margin-bottom: 0; }
     .block:has(.days) > h2 { text-align: center; }
+
+    /* de inleiding en "Onze reis" staan in één kader onder de foto: links de inleiding met de route, rechts de vier gegevens */
+    .hero-text { padding-bottom: 92px; }
+    .c-body { display: none; }
+    .reis-balk { display: block; }
+    .reis-balk .facts-strip {
+      display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 0;
+      > div { flex-direction: column; justify-content: center; text-align: center; gap: 8px; padding: 24px 20px; }
+      > .kader-tekst { grid-row: 1 / 3; align-items: flex-start; text-align: start; padding: 36px 48px; gap: 0; }
+      > .kader-tekst .intro { max-width: none; margin: 0; }
+      > .kader-tekst .route { margin-top: 24px; }
+      > .kader-tekst ~ div:nth-child(n + 4) { border-top: 1px solid var(--line); }
+      > div:last-child { min-width: 0; }
+    }
+
     /* na de dagen: elk onderdeel apart, over de volle breedte, met een lijn erboven */
     .block:has(.days) ~ .block { margin-top: 88px; padding-top: 72px; border-top: 1px solid var(--line); }
     /* verblijven en bestemmingen: zelfde kaart, foto links en tekst rechts, twee per rij onder de kolommen van de dagen */
@@ -74,53 +82,24 @@
     .stay .where, .dest .label { margin-top: 0; }
     .list { max-width: none; }
   }
-  body:is(.naast, .reiskader) .days {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--tussen);
-    .day { position: relative; padding: 56px 0; }
-    .day:nth-child(-n + 2) { padding-top: 0; --boven: 0px; }
-    /* lichtgrijze lijnen: tussen twee dagen, en tussen twee rijen over de volle breedte */
-    .day:nth-child(odd):not(:last-child)::after { content: ""; position: absolute; top: var(--boven, 56px); bottom: 56px; right: calc(var(--tussen) / -2); width: 1px; background: var(--line); }
-    .day:nth-child(odd):not(:first-child)::before { content: ""; position: absolute; top: 0; left: 0; width: calc(200% + var(--tussen)); height: 1px; background: var(--line); }
-  }
-  /* balk: vier even brede vakken, alles in het midden */
-  body.naast .reis-balk {
-    .kader-tekst { display: none; }
-    .facts-strip > div, .facts-strip > div:last-child { flex: 1 1 0; justify-content: center; }
-    .facts-strip > .kader-tekst + div { border-left: 0; }
-  }
-  /* kader: links de inleiding met de route, rechts de vier gegevens, elk in het midden van hun vak */
-  body:is(.reiskader, .daglijn) {
-    .c-body { display: none; }
-    .reis-balk .facts-strip {
-      display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 0;
-      > div { flex-direction: column; justify-content: center; text-align: center; gap: 8px; padding: 24px 20px; }
-      > .kader-tekst { grid-row: 1 / 3; align-items: flex-start; text-align: start; padding: 36px 48px; gap: 0; }
-      > .kader-tekst .intro { max-width: none; margin: 0; }
-      > .kader-tekst .route { justify-content: flex-start; margin-top: 24px; }
-      > .kader-tekst ~ div:nth-child(n + 4) { border-top: 1px solid var(--line); }
-      > div:last-child { min-width: 0; }
-    }
-  }
 
-  /* plaats met een reislijn: links, rechts iets lager, of in het midden; een stippellijn toont de leesrichting.
+  /* plaats en reis met een reislijn: links, rechts iets lager, of in het midden; een stippellijn toont de leesrichting.
      Een stuk is ongeveer even breed als op de gewone pagina, letters en foto's blijven zoals ze zijn */
-  body:is(.lijn, .daglijn) {
+  body:is(.plaats, .reis) {
     --tussen: 220px;
-    --max: calc(min(90vw, 2460px) + 48px);
     --stuk: 1132px;
     .weg { position: relative; display: flex; flex-direction: column; gap: 110px; padding-top: 70px; }
     .reislijn { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     .weg-rij { order: var(--plek); position: relative; }
-    .weg-stuk { display: block; min-width: 0; }
-    .weg-stuk > * { margin-block: 0; }
+    .weg .weg-stuk { display: block; min-width: 0; }
+    .weg .weg-stuk > * { margin-block: 0; }
     .weg-stuk > * > :first-child { margin-top: 0; }
     .weg-stuk > * > :last-child { margin-bottom: 0; }
     .weg-stuk > .kader + .kader { margin-top: 28px; }
-    .midden { display: block; width: min(100%, var(--stuk)); margin-inline: auto; }
+    .smal, .midden { display: block; width: min(100%, var(--stuk)); margin-inline: auto; }
+    .smal :is(.weg-rij, .weg-stuk) { display: contents; } /* plaats zonder indeling: gewoon onder elkaar, zonder lijn */
     .paar, .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--tussen); align-items: start; }
     .paar { width: min(100%, 1900px); margin-inline: auto; column-gap: 140px; }
     .duo > :nth-child(2) { margin-top: 240px; }
-    .s-more:first-of-type { margin-top: 110px; }
   }
-  body.daglijn .day-index { margin-bottom: 0; }
 }

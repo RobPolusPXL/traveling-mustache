@@ -19,8 +19,20 @@ een `cover`, `intro` en `vlag` nodig (`vlag: "pl"` verwijst naar `public/images/
 - `park: true` is een pretpark: komt in het menu, op de homepage en op de kaart.
 - `ok: false` is concept: moet nog door Rob bevestigd worden (wordt gestippeld getoond).
 
+### Indeling op een breed scherm (vanaf 2200 px)
+`indeling` zegt welk stuk links, rechts of in het midden staat; een stippellijn verbindt ze. Op een laptop of gsm verandert er niets.
+
+    indeling: ["inleiding", [0, 1], 2, { midden: ["praktisch", "tips"] }]
+
+- `[0, 1]`: 0 links, 1 rechts en iets lager. `2`: in het midden. `{ midden: [a, b] }`: twee vakken naast elkaar in het midden.
+- Een getal is een tekst in `gallery` met de foto's erbij, geteld vanaf 0 (foto's vóór de eerste tekst tellen mee als 0).
+- Namen: `inleiding`, `plaatsen`, `waarschuwing`, `goud`, `mening`, `fotos`, `verhaal`, `praktisch`, `tips`.
+- Twee stukken naast elkaar moeten in de gewone volgorde op elkaar volgen.
+- Een stuk dat niet vermeld is, komt in het midden. Zonder `indeling` staat alles onder elkaar, zonder lijn.
+
 Foto's: zet het bestand in de nieuwste fotorepo onder `images/<land>/`, zet die map bij `mappen` in `src/lib/fotorepos.js` en vul `src` en `alt` in (allebei verplicht).
 
 ## Nieuwe reis
 Maak `data/reizen/<slug>.js` met `export default { ... }`. Zie een bestaande reis voor de velden.
 `countries` bevat de slugs van de bestemmingen; `days[].places` de slugs van plaatsen in die bestemmingen.
+`indeling` werkt zoals bij een plaats, met de nummers van de dagen: `[[1, 2], [3, 4], 5]`.

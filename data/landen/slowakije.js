@@ -21,6 +21,7 @@ export default {
   activities: [
     {
       t: "Boomkruinenpad Bachledova dolina",
+      indeling: ["inleiding", [0, 1], 2, "mening", "tips"],
       text: "Een houten looppad boven de boomtoppen en een toren van 32 meter, met uitzicht op de Belianske Tatry.",
       ok: true,
       photos: [{"src": "images/slowakije/bachledova-dolina-uitzicht-tatra.webp", "alt": "Uitzicht over de bossen naar de Tatra"}, {"src": "images/slowakije/bachledova-dolina-toren-staand.webp", "alt": "De houten toren van 32 meter"}],
@@ -32,6 +33,7 @@ export default {
     },
     {
       t: "Solisko en de Wahlenbergove plesá",
+      indeling: ["inleiding", [0, 1], [2, 3], 4, "mening", "tips"],
       text: "Met de lift naar het kruis op Predné Solisko en daarna naar de bergmeren in de Hoge Tatra.",
       ok: true,
       photos: [{"src": "images/slowakije/solisko-kruis-en-uitzicht.webp", "alt": "Het kruis op Predné Solisko"}, {"src": "images/slowakije/solisko-meer-met-berg.webp", "alt": "Een bergmeer in de Hoge Tatra"}],
@@ -44,6 +46,7 @@ export default {
     },
     {
       t: "Suchá Belá",
+      indeling: ["inleiding", 0, 1, 2, "tips"],
       text: "Een kloof vol ladders en watervallen in Slovenský raj, en je klimt er alleen stroomopwaarts door.",
       ok: true,
       photos: [{"src": "images/slowakije/sucha-bela-hoge-ladder.webp", "alt": "Een hoge ladder in Suchá Belá"}, {"src": "images/slowakije/sucha-bela-klimmen-bij-poel.webp", "alt": "Klimmen boven een poel in de kloof"}],

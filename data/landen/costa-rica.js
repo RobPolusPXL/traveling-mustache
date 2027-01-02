@@ -21,6 +21,7 @@ export default {
   activities: [
     {
       t: "Nationaal Park Manuel Antonio",
+      indeling: ["inleiding", 0, [1, 2], 3, { midden: ["praktisch", "tips"] }],
       text: "Stranden, uitkijkpunten en kapucijnaapjes in het meest bezochte park van het land.",
       photos: [
         { src: "images/costa-rica/manuel-antonio-bord-aan-het-strand.webp", alt: "Het houten bord van Manuel Antonio aan het strand" },
@@ -97,6 +98,7 @@ export default {
     },
     {
       t: "Walvissen spotten bij Manuel Antonio",
+      indeling: ["inleiding", [0, 1], { midden: ["praktisch", "tips"] }],
       text: "Met de boot langs de kust, op zoek naar bultruggen.",
       photos: [
         { src: "images/costa-rica/walvis-boven-water.webp", alt: "De rug van een walvis boven water" },
@@ -135,6 +137,7 @@ export default {
     },
     {
       t: "Nevelwoud van Monteverde",
+      indeling: ["inleiding", [0, 1], [2, 3], { midden: ["praktisch", "tips"] }],
       text: "Een rode hangbrug, een waterval en kolibries in een bos dat bijna altijd in de wolken hangt.",
       photos: [
         { src: "images/costa-rica/nevelwoud-rode-brug.webp", alt: "De rode hangbrug tussen de boomkruinen" },
@@ -202,6 +205,7 @@ export default {
     },
     {
       t: "Ziplinen in Monteverde Extremo Park",
+      indeling: ["inleiding", 0, 1, { midden: ["praktisch", "tips"] }],
       text: "Als Superman boven het dal: een voormiddag aan de kabels.",
       photos: [
         { src: "images/costa-rica/extremo-kabel-over-het-dal.webp", alt: "De kabels over het groene dal" },
@@ -250,6 +254,7 @@ export default {
     },
     {
       t: "Koffie- en chocoladetour in Monteverde",
+      indeling: ["inleiding", 0, [1, 2], { midden: ["praktisch", "tips"] }],
       text: "Van cacaovrucht tot chocolade en van koffiebes tot kop koffie, bij Don Juan.",
       photos: [
         { src: "images/costa-rica/koffiebonen-in-de-hand.webp", alt: "Koffiebonen in de hand" },
@@ -302,6 +307,7 @@ export default {
     },
     {
       t: "Waterval van La Fortuna",
+      indeling: ["inleiding", "waarschuwing", [0, 1], 2, { midden: ["praktisch", "tips"] }],
       text: "Meer dan 500 treden naar beneden voor een duik onder een waterval van 70 meter.",
       photos: [
         { src: "images/costa-rica/fortuna-waterval.webp", alt: "De waterval van La Fortuna" },
@@ -354,6 +360,7 @@ export default {
     },
     {
       t: "Hangbruggen van Místico",
+      indeling: ["inleiding", [0, 1], { midden: ["praktisch", "tips"] }],
       text: "Zestien bruggen door het regenwoud, met zicht op de vulkaan Arenal.",
       photos: [
         { src: "images/costa-rica/mistico-hangbrug.webp", alt: "Een lange hangbrug door het regenwoud" },
@@ -404,6 +411,7 @@ export default {
     },
     {
       t: "Warmwaterbronnen van Tabacón",
+      indeling: ["inleiding", "goud", [0, 1], 2, { midden: ["praktisch", "tips"] }],
       text: "Een dag drijven in een warme rivier die door de vulkaan wordt opgewarmd.",
       photos: [
         { src: "images/costa-rica/tabacon-bad-met-waterval.webp", alt: "Een warme waterval in de tuin van Tabacón" },
@@ -462,6 +470,7 @@ export default {
     },
     {
       t: "Nationaal Park Cahuita",
+      indeling: ["inleiding", [0, 1], [2, 3], { midden: ["praktisch", "tips"] }],
       text: "Een wandeling onder de palmen langs de Caraïbische Zee, met brulapen, wasberen en kapucijnaapjes.",
       photos: [
         { src: "images/costa-rica/cahuita-kustlijn.webp", alt: "Palmen aan de kust van Cahuita" },
@@ -521,6 +530,7 @@ export default {
     },
     {
       t: "Playa Cocles en Manzanillo",
+      indeling: ["inleiding", [0, 1], 2, { midden: ["praktisch", "tips"] }],
       text: "Een gestrand schip, een schommel boven zee en zonsopgang aan de Caraïben.",
       photos: [
         { src: "images/costa-rica/manzanillo-wrak.webp", alt: "Het wrak van de Yicel op het strand bij Manzanillo" },

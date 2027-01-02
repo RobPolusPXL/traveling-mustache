@@ -15,5 +15,5 @@ const path = `bestemmingen/${land}/`;
 const { name } = countries.find((x) => x.slug === land)!;
 ---
 {c
-  ? <Base title={name} description={c.tagline ?? excerpt(c.intro, 155)} path={path} image={c.cover}><article id="country"><CountryPage c={c} /></article></Base>
+  ? <Base title={name} description={c.tagline ?? excerpt(c.intro, 155)} path={path} image={c.cover} soort="overzicht"><article id="country"><CountryPage c={c} /></article></Base>
   : <Base title={name} description={`${name}: deze pagina volgt binnenkort.`} path={path} hasHero={false} noindex><CountrySoon name={name} /></Base>}

@@ -8,7 +8,7 @@ export const SIZES = {
   tweeDerde: "(max-width: 700px) 90vw, (max-width: 1200px) 63vw, 760px",
   derde: "(max-width: 700px) 45vw, (max-width: 1200px) 31vw, 370px",
   derdeMidden: "(max-width: 700px) 58vw, (max-width: 1200px) 31vw, 370px",
-  kaart: "(max-width: 700px) 90vw, 370px",
+  kaart: "(max-width: 700px) 90vw, (min-width: 2200px) 760px, 370px",
   tweeFotos: "(max-width: 700px) 90vw, (max-width: 1200px) 55vw, 650px",
   dagTwee: "(max-width: 700px) 45vw, (max-width: 1200px) 47vw, 560px",
 };

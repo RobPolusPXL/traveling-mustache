@@ -3,13 +3,18 @@
 import Hero from "../ui/Hero.astro";
 import Section from "../ui/Section.astro";
 import Photo from "../ui/Photo.astro";
+import ReisBalk from "./ReisBalk.astro";
 import Arrow from "../ui/Arrow.astro";
+import Reislijn from "../ui/Reislijn.astro";
 import TripDay from "./TripDay.astro";
 import type { Reis } from "../../lib/data";
+import { maakRijen } from "../../lib/indeling";
 import { SIZES } from "../../lib/sizes";
 
 interface Props { t: Reis }
 const { t } = Astro.props;
+const nrs = t.days.map((_, i) => i + 1);
+const rijen = maakRijen(t.indeling ?? nrs, nrs, t.title);
 const bezocht = t.period.match(/[a-z]+ \d{4}$/)![0]; // maand en jaar
 ---
 <section class="hero short">
@@ -17,6 +22,7 @@ const bezocht = t.period.match(/[a-z]+ \d{4}$/)![0]; // maand en jaar
     <div class="stamp" aria-hidden="true"><div>Bezocht<b>{bezocht}</b>{t.nights} nachten</div></div>
   </Hero>
 </section>
+<ReisBalk t={t} />
 <div class="wrap">
   <div class="c-body">
     <div>
@@ -38,7 +44,12 @@ const bezocht = t.period.match(/[a-z]+ \d{4}$/)![0]; // maand en jaar
     <nav class="day-index" aria-label="Dagen">
       {t.days.map((d, i) => <a href={`${t.href}#dag-${i + 1}`}><b>{i + 1}</b><span>{d.title}</span></a>)}
     </nav>
-    <div class="days">{t.days.map((d, i) => <TripDay d={d} nr={i + 1} />)}</div>
+    <div class="days weg">
+      <Reislijn />
+      {rijen.map(({ soort, stukken, plek }) => (
+        <div class:list={["weg-rij", soort]} style={`--plek:${plek}`}>{stukken.map((nr) => <TripDay d={t.days[Number(nr) - 1]} nr={Number(nr)} />)}</div>
+      ))}
+    </div>
   </Section>
 
   {t.stays.length > 0 && (

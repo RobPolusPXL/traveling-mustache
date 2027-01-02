@@ -11,6 +11,7 @@ export default {
     "Zeven nachten in Bosnië en Herzegovina, in twee delen: de eerste dagen in Mostar met watervallen en een via ferrata, daarna vier dagen in een houten huisje aan de Una. " +
     "Met een hittegolf, een rafttour, veel burek en een ijsjesteller die flink opliep.",
   route: ["Charleroi", "Sarajevo", "Mostar", "Kulen Vakuf", "Sarajevo"],
+  indeling: [[1, 2], 3, 4, [5, 6], [7, 8]],
   days: [
     {
       title: "Reisdagje", date: "21 juni", temp: 38,

@@ -10,6 +10,6 @@ export function getStaticPaths() {
 
 const t = trips.find((x) => x.slug === Astro.params.reis)!;
 ---
-<Base title={t.title} description={t.tagline ?? excerpt(t.intro, 155)} path={`reizen/${t.slug}/`} image={t.cover}>
+<Base title={t.title} description={t.tagline ?? excerpt(t.intro, 155)} path={`reizen/${t.slug}/`} image={t.cover} soort="reis">
   <article id="trip"><TripPage t={t} /></article>
 </Base>

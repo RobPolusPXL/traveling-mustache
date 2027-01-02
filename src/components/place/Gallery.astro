@@ -7,13 +7,13 @@ import { fotomaat } from "../../lib/fotomaat";
 import { galerijSizes } from "../../lib/sizes";
 import type { GalerijItem } from "../../lib/schema";
 
-interface Props { items: GalerijItem[]; embed?: string; frame?: string }
-const { items, embed, frame } = Astro.props;
+interface Props { items: GalerijItem[]; embed?: string; frame?: string; vervolg?: boolean }
+const { items, embed, frame, vervolg } = Astro.props;
 const klassen = (x: GalerijItem) => [x.span && `sp${x.span}`, { tall: x.tall, ctr: x.center, fill: x.fill, nat: x.nat }];
 // een kop als "Ter info: ..." maakt van het tekstblok een grijs infoblok
 const infoTitel = (h: string) => h.match(/^Ter info: (.*)$/)?.[1].replace(/^./, (l) => l.toUpperCase());
 ---
-<div class="d-photos hike-gal">
+<div class:list={["d-photos", "hike-gal", { vervolg }]}>
   {items.map((x) => {
     if (x.section) {
       const { h, p, links } = x.section;
@@ -48,4 +48,4 @@ const infoTitel = (h: string) => h.match(/^Ter info: (.*)$/)?.[1].replace(/^./, 
     );
   })}
 </div>
-{embed && <script is:inline async src="https://strava-embeds.com/embed.js"></script>}
+{embed && items.some((x) => x.embed) && <script is:inline async src="https://strava-embeds.com/embed.js"></script>}
