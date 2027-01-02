@@ -5,7 +5,7 @@ import { u } from "../../lib/util";
 // keuzes: klasse op <body> => tekst op de knop; de eerste staat standaard aan
 interface Props { keuzes?: Record<string, string> }
 const { keuzes = { breed: "Breed" } } = Astro.props;
-const PAGINAS = { Home: "proef/", Land: "proef/land/", Plaats: "proef/plaats/", Reis: "proef/reis/", "Reis zigzag": "proef/zigzag/" };
+const PAGINAS = { Home: "proef/", Land: "proef/land/", Plaats: "proef/plaats/", Reis: "proef/reis/", "Reis per twee": "proef/zigzag/" };
 const hier = Astro.url.pathname.replace(/\/?$/, "/");
 ---
 <div class="proef-balk">

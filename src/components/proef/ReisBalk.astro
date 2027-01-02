@@ -10,6 +10,10 @@ const PERSOON = '<circle cx="12" cy="8" r="3.7"/><path d="M4.8 20a7.2 7.2 0 0 1 
 ---
 <div class="wrap reis-balk">
   <div class="facts-strip">
+    <div class="kader-tekst">
+      <p class="intro">{t.intro}</p>
+      {t.route.length > 0 && <ol class="route" aria-label="Route">{t.route.map((r) => <li>{r}</li>)}</ol>}
+    </div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true" set:html={KALENDER} /><span><b>Periode</b>{t.period}</span></div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true" set:html={MAAN} /><span><b>Nachten</b>{t.nights}</span></div>
     {t.with && <div><svg viewBox="0 0 24 24" aria-hidden="true" set:html={PERSOON} /><span><b>Met</b>{t.with}</span></div>}

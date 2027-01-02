@@ -5,7 +5,7 @@ import BreedKeuze from "../../../components/proef/BreedKeuze.astro";
 import { trips } from "../../../lib/data";
 const t = trips.find((x) => x.slug === "slowakije-polen-september-2026")!;
 ---
-<Base title={`Proef: ${t.title}`} description="Proefversie." path="proef/zigzag/" noindex><article id="trip"><TripPageBalk t={t} /></article><BreedKeuze keuzes={{ zigzag: "Zigzag", naast: "Naast elkaar" }} /></Base>
+<Base title={`Proef: ${t.title}`} description="Proefversie." path="proef/zigzag/" noindex><article id="trip"><TripPageBalk t={t} /></article><BreedKeuze keuzes={{ naast: "Balk", reiskader: "Kader met inleiding" }} /></Base>
 <script>
   // de knoppen per dag blijven op deze proefpagina
   for (const a of document.querySelectorAll<HTMLAnchorElement>(".day-index a")) a.href = a.hash;
