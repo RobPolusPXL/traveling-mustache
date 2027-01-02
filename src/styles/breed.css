@@ -1,8 +1,9 @@
-/* Brede schermen (34 inch), vanaf 2200 px. .breed: home en landen. .verhaal: plaatsen en reizen. .naast en .reiskader: reis. .pertwee: plaats.
+/* Brede schermen (34 inch), vanaf 2200 px. .breed: home en landen. .verhaal: plaatsen en reizen. .naast en .reiskader: reis. .lijn: plaats.
    Zonder die klasse of op een smaller scherm doet het omhulsel .b-beeld niets. */
 .hike-gal > .b-beeld { display: contents; }
 .reis-balk { display: none; }
-.p-rij, .p-kolom, .p-stuk { display: contents; }
+.weg, .weg-rij, .weg-stuk { display: contents; }
+.reislijn { display: none; }
 .hike-gal.vervolg { margin-top: 12px; }
 @media (max-width: 700px) { .hike-gal.vervolg { margin-top: 8px; } }
 /* op gsm krijgt enkel de allereerste foto van een galerij een andere vorm, niet de eerste van elk stuk */
@@ -123,21 +124,24 @@
     }
   }
 
-  /* plaats, per twee: de stukken staan zoals ze zijn (tekst met de foto's eronder), twee naast elkaar, met dezelfde lijnen als bij een reis */
-  body.pertwee {
-    --tussen: 100px;
+  /* plaats met een reislijn: links, rechts iets lager, of in het midden; een stippellijn toont de leesrichting.
+     Een stuk is ongeveer even breed als op de gewone pagina, letters en foto's blijven zoals ze zijn */
+  body.lijn {
+    --tussen: 220px;
     --max: calc(min(90vw, 2460px) + 48px);
-    .p-rij { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--tussen); padding: 56px 0; }
-    .p-rij + .p-rij { border-top: 1px solid var(--line); }
-    .p-rij:has(> .p-kolom + .p-kolom)::after { content: ""; position: absolute; top: 56px; bottom: 56px; left: 50%; width: 1px; background: var(--line); }
-    .p-kolom { display: flex; flex-direction: column; gap: 56px; }
-    .p-stuk { display: block; }
-    .p-kolom > * { margin-block: 0; }
-    .p-kolom > * > :first-child { margin-top: 0; }
-    .p-kolom .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .tips.multi { columns: 2; column-gap: var(--tussen); }
-    .tips.multi::before { column-span: all; }
-    .tips.multi li { break-inside: avoid; }
-    .s-nav { gap: 24px var(--tussen); }
+    --stuk: 1132px;
+    .weg { position: relative; display: flex; flex-direction: column; gap: 110px; padding-top: 70px; }
+    .reislijn { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .weg-rij { order: var(--plek); position: relative; }
+    .weg-stuk { display: block; min-width: 0; }
+    .weg-stuk > * { margin-block: 0; }
+    .weg-stuk > * > :first-child { margin-top: 0; }
+    .weg-stuk > * > :last-child { margin-bottom: 0; }
+    .weg-stuk > .kader + .kader { margin-top: 28px; }
+    .midden { display: block; width: min(100%, var(--stuk)); margin-inline: auto; }
+    .paar, .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--tussen); align-items: start; }
+    .paar { width: min(100%, 1900px); margin-inline: auto; column-gap: 140px; }
+    .duo > :nth-child(2) { margin-top: 240px; }
+    .s-more:first-of-type { margin-top: 110px; }
   }
 }

@@ -1,9 +1,22 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import PlacePageTwee from "../../../components/proef/PlacePageTwee.astro";
+import PlacePageLijn from "../../../components/proef/PlacePageLijn.astro";
+import type { Rij } from "../../../components/proef/PlacePageLijn.astro";
 import BreedKeuze from "../../../components/proef/BreedKeuze.astro";
 import { countries } from "../../../lib/data";
 const c = countries.find((x) => x.slug === "polen")!;
 const a = c.places.find((x) => x.slug === "energylandia")!;
+const weg: Rij[] = [
+  { soort: "midden", stukken: ["inleiding"] },
+  { soort: "midden", stukken: ["goud"] },
+  { soort: "duo", stukken: [0, 1] }, // aankomst, achtbanen
+  { soort: "paar", stukken: [2, 3] }, // de grote drie, metaaldetector
+  { soort: "duo", stukken: [4, 5] }, // pauze, themagebieden
+  { soort: "midden", stukken: [6] }, // zeven themagebieden
+  { soort: "midden", stukken: [7] }, // de tweede dag
+  { soort: "midden", stukken: [8] }, // Rokan
+  { soort: "midden", stukken: ["mening"] },
+  { soort: "midden", stukken: ["tips"] },
+];
 ---
-<Base title={`Proef: ${a.t}`} description="Proefversie." path="proef/plaats/" hasHero={!!a.hero} noindex><article id="country"><PlacePageTwee c={c} a={a} /></article><BreedKeuze keuzes={{ pertwee: "Per twee" }} /></Base>
+<Base title={`Proef: ${a.t}`} description="Proefversie." path="proef/plaats/" hasHero={!!a.hero} noindex><article id="country"><PlacePageLijn c={c} a={a} weg={weg} /></article><BreedKeuze keuzes={{ lijn: "Reislijn" }} /></Base>

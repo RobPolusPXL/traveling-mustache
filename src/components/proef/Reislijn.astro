@@ -1,0 +1,76 @@
+---
+// De stippellijn op een plaatspagina: loopt langs elk stuk, in leesvolgorde. Wordt getekend op basis van de echte posities.
+---
+<svg class="reislijn" aria-hidden="true"><path /><g></g></svg>
+<script>
+  const weg = document.querySelector<HTMLElement>(".weg")!;
+  const svg = weg.querySelector<SVGSVGElement>(".reislijn")!;
+  const AFSTAND = 34; // tussen een bolletje en het stuk ernaast of eronder
+
+  function teken() {
+    if (getComputedStyle(svg).display === "none") return;
+    const nul = weg.getBoundingClientRect();
+    const vak = (el: Element | Range) => {
+      const r = el.getBoundingClientRect();
+      return { l: r.left - nul.left, r: r.right - nul.left, t: r.top - nul.top, b: r.bottom - nul.top };
+    };
+    const midden = nul.width / 2;
+    const haltes: [number, number][] = [];
+    let d = "", x = 0, y = 0;
+    const naar = (nx: number, ny: number) => { // vloeiende bocht, vertrekt en komt aan in verticale richting
+      const h = (ny - y) / 2;
+      d += `C${x} ${y + h} ${nx} ${ny - h} ${nx} ${ny}`;
+      [x, y] = [nx, ny];
+    };
+    const start = (nx: number, ny: number) => { [x, y] = [nx, ny]; d += `M${x} ${y}`; };
+    const slinger = (eind: number, breedte: number) => { // lange stukken slingeren zacht rond het midden
+      const n = Math.floor((eind - y) / 330);
+      const stap = (eind - y) / (n + 1);
+      let kant = x > midden ? -1 : 1;
+      for (let k = 0; k < n; k++, kant = -kant) naar(midden + kant * breedte, y + stap);
+    };
+
+    const rijen = [...weg.querySelectorAll<HTMLElement>(".weg-rij")].sort((p, q) => p.offsetTop - q.offsetTop);
+    rijen.forEach((rij, i) => {
+      const r = vak(rij);
+      const stukken = [...rij.children].map((s) => ({ vak: vak(s), kop: s.querySelector("h2") }));
+      if (rij.classList.contains("duo")) {
+        stukken.forEach(({ vak: v, kop }, k) => {
+          const links = k === 0;
+          const hx = links ? v.r + AFSTAND : v.l - AFSTAND;
+          let hy = v.t + 16;
+          if (kop) {
+            const tekst = document.createRange();
+            tekst.selectNodeContents(kop);
+            const kv = vak(tekst);
+            hy = (kv.t + kv.b) / 2;
+          }
+          naar(hx, hy);
+          haltes.push([hx, hy]);
+          // links begint de titel ver van de lijn: een zijspoor verbindt ze
+          if (links && kop) {
+            const tekst = document.createRange();
+            tekst.selectNodeContents(kop);
+            d += `M${vak(tekst).r + 24} ${hy}H${hx}`;
+          }
+        });
+        slinger(r.b, 46);
+        naar(midden, r.b + 40);
+      } else {
+        const top = r.t - AFSTAND;
+        if (i === 0) start(midden, top); else naar(midden, top);
+        haltes.push([midden, top]);
+        if (rij.classList.contains("paar")) naar(midden, r.b);
+        else if (i < rijen.length - 1) start(midden, r.b + 14);
+      }
+    });
+    svg.querySelector("path")!.setAttribute("d", d);
+    svg.querySelector("g")!.innerHTML = haltes.map(([hx, hy]) => `<circle cx="${hx}" cy="${hy}" r="9" />`).join("");
+  }
+
+  new ResizeObserver(teken).observe(weg);
+</script>
+<style>
+  .reislijn path { fill: none; stroke: var(--clay); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 13; }
+  .reislijn :global(circle) { fill: #fff; stroke: var(--clay); stroke-width: 4; }
+</style>
