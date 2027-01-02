@@ -73,8 +73,10 @@
 
     main article > .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--tussen); align-items: start; }
     main article > .wrap > :is(.c-body, .block:has(.days)) { grid-column: 1 / -1; }
+    /* inleiding en "Onze reis" houden hun gewone maat: links de tekst, het kadertje begint waar de rechterkolom begint */
     .c-body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--tussen); }
-    .fact-card dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+    .c-body > div { max-width: 748px; }
+    .c-body > .fact-card { width: 320px; }
     .stay:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 32px; }
     .stay:only-child .photo { grid-row: 1 / -1; }
     .stay:only-child > :not(.photo) { grid-column: 2; }
