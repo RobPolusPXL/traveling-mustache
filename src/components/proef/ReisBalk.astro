@@ -1,0 +1,21 @@
+---
+// "Onze reis" als balk onder de openingsfoto, zoals de kerngegevens van een land. Enkel zichtbaar in de brede indeling.
+import { FACT_ICONS } from "../../lib/icons";
+import type { Reis } from "../../lib/data";
+interface Props { t: Reis }
+const { t } = Astro.props;
+const KALENDER = '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.500v4"/>';
+const MAAN = '<path d="M19.5 14.500A8 8 0 0 1 9.5 4.500a8 8 0 1 0 10 10Z"/>';
+const PERSOON = '<circle cx="12" cy="8" r="3.7"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/>';
+---
+<div class="wrap reis-balk">
+  <div class="facts-strip">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true" set:html={KALENDER} /><span><b>Periode</b>{t.period}</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true" set:html={MAAN} /><span><b>Nachten</b>{t.nights}</span></div>
+    {t.with && <div><svg viewBox="0 0 24 24" aria-hidden="true" set:html={PERSOON} /><span><b>Met</b>{t.with}</span></div>}
+    <div>
+      <svg viewBox="0 0 24 24" aria-hidden="true" set:html={FACT_ICONS.pin} />
+      <span><b>{t.countries.length > 1 ? "Bestemmingen" : "Bestemming"}</b>{t.countries.map((c, i) => <Fragment>{i > 0 && (i === t.countries.length - 1 ? " en " : ", ")}<a href={c.href}>{c.name}</a></Fragment>)}</span>
+    </div>
+  </div>
+</div>

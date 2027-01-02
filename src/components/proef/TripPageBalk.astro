@@ -1,0 +1,98 @@
+---
+// Inhoud van een reispagina.
+import Hero from "../ui/Hero.astro";
+import Section from "../ui/Section.astro";
+import Photo from "../ui/Photo.astro";
+import ReisBalk from "./ReisBalk.astro";
+import Arrow from "../ui/Arrow.astro";
+import TripDay from "../trip/TripDay.astro";
+import type { Reis } from "../../lib/data";
+import { SIZES } from "../../lib/sizes";
+
+interface Props { t: Reis }
+const { t } = Astro.props;
+const bezocht = t.period.match(/[a-z]+ \d{4}$/)![0]; // maand en jaar
+---
+<section class="hero short">
+  <Hero photo={t.cover} label={t.period} title={t.title} text={t.tagline}>
+    <div class="stamp" aria-hidden="true"><div>Bezocht<b>{bezocht}</b>{t.nights} nachten</div></div>
+  </Hero>
+</section>
+<ReisBalk t={t} />
+<div class="wrap">
+  <div class="c-body">
+    <div>
+      <p class="intro">{t.intro}</p>
+      {t.route.length > 0 && <ol class="route" aria-label="Route">{t.route.map((r) => <li>{r}</li>)}</ol>}
+    </div>
+    <aside class="fact-card">
+      <h2>Onze reis</h2>
+      <dl>
+        <div><dt>Periode</dt><dd>{t.period}</dd></div>
+        <div><dt>Nachten</dt><dd>{t.nights}</dd></div>
+        {t.with && <div><dt>Met</dt><dd>{t.with}</dd></div>}
+        {t.countries.map((c) => <div><dt>Bestemming</dt><dd><a href={c.href}>{c.name}</a></dd></div>)}
+      </dl>
+    </aside>
+  </div>
+
+  <Section title="Dag per dag">
+    <nav class="day-index" aria-label="Dagen">
+      {t.days.map((d, i) => <a href={`${t.href}#dag-${i + 1}`}><b>{i + 1}</b><span>{d.title}</span></a>)}
+    </nav>
+    <div class="days">{t.days.map((d, i) => <TripDay d={d} nr={i + 1} />)}</div>
+  </Section>
+
+  {t.stays.length > 0 && (
+    <Section title="Waar we verbleven">
+      <div class="stays">
+        {t.stays.map((s) => (
+          <div class="stay">
+            <Photo p={s.photo} sizes={SIZES.half} />
+            <div class="where">{s.place} · {s.nights} nachten</div>
+            <h3>{s.name}</h3>
+            <p>{s.text}</p>
+            {s.perNight && <p class="pernight"><b>{s.perNight}</b> per nacht, voor ons tweeën</p>}
+          </div>
+        ))}
+      </div>
+    </Section>
+  )}
+
+  {t.transport.length > 0 && (
+    <Section title="Zo deden wij het">
+      <ul class="list">
+        {t.transport.map((i) => <li class:list={[{ concept: !i.ok }]}><strong>{i.t}</strong>{i.text && <p>{i.text}</p>}</li>)}
+      </ul>
+    </Section>
+  )}
+
+  {t.costPerDay.length > 0 && (
+    <Section title="Wat het ons kostte" sub="Per dag, voor ons tweeën.">
+      <div class="cost-panel">
+        <div class="perday">
+          {t.costPerDay.map((k) => <div><b>{k.amount}</b><span>{k.label}<small>{k.sub}</small></span></div>)}
+        </div>
+        {t.costNote && (
+          <p class="verdict">{t.costNote}{t.costSource && <Fragment>{" "}<a href={t.costSource.url} rel="noopener">{t.costSource.t}</a></Fragment>}</p>
+        )}
+      </div>
+    </Section>
+  )}
+
+  <Section title="Alles over de bestemming">
+    <div class="dest-links">
+      {t.countries.map((c) => (
+        <a class="card dest" href={c.href}>
+          <Photo p={c.cover} sizes={SIZES.kaart} />
+          <div>
+            <span class="label">Bestemming</span>
+            <h3>{c.name}</h3>
+            <p>Praktisch, er geraken en de plekken die we bezochten.</p>
+            <span class="more">Bekijk de bestemming <Arrow /></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </Section>
+</div>
