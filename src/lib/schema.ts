@@ -132,6 +132,11 @@ export const reisSchema = z.strictObject({
     places: lijst(tekst), tips: lijst(tekst), photos: lijst(foto),
   })),
   indeling: z.array(z.union([dag, z.tuple([dag, dag])])).optional(),
+  // routekaart: genummerde stops en de gereden wegen als reeksen punten
+  kaart: z.strictObject({
+    stops: z.array(z.strictObject({ t: tekst, pin, nachten: z.number(), dag, kant: z.enum(["left", "right", "top", "bottom"]).default("right") })).min(2),
+    wegen: z.array(z.array(pin).min(2)),
+  }).optional(),
   stays: lijst(z.strictObject({ place: tekst, name: tekst, nights: z.number(), text: tekst, photo: foto.optional(), perNight: tekst.optional() })),
   transport: lijst(z.strictObject({ t: tekst, text: tekst.optional(), ok: z.boolean().default(true) })),
   costPerDay: lijst(z.strictObject({ label: tekst, amount: tekst, sub: z.string() })),

@@ -54,7 +54,8 @@
   body.reis {
     .day { border-top: 0; padding: 0; }
     .day-index { margin-bottom: 0; }
-    .block:has(.days) > h2 { text-align: center; }
+    .block:has(.days, .route-blok) > h2 { text-align: center; }
+    .route-blok { max-width: 1560px; margin-inline: auto; gap: 72px; }
 
     /* de inleiding en "Onze reis" staan in één kader onder de foto: links de inleiding met de route, rechts de vier gegevens */
     .hero-text { padding-bottom: 92px; }

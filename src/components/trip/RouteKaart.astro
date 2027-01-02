@@ -1,0 +1,26 @@
+---
+// Kaart van de reis: genummerde stops met een stippellijn langs de gereden wegen, en ernaast dezelfde stops als lijst.
+import type { Reis } from "../../lib/data";
+import { jsonVoorHtml } from "../../lib/util";
+export interface KaartData { iso: string; kaart: NonNullable<Reis["kaart"]> }
+interface Props extends KaartData { dagen: Reis["days"] }
+const { iso, kaart, dagen } = Astro.props;
+// een stop loopt tot de dag voor de volgende stop
+const stops = kaart.stops.map((s, i) => ({ ...s, dagen: dagen.slice(s.dag - 1, kaart.stops[i + 1] ? kaart.stops[i + 1].dag - 1 : undefined) }));
+---
+<div class="route-blok">
+  <div class="route-kaart" id="routeKaart" aria-hidden="true"></div>
+  <ol class="route-stops">
+    {stops.map((s) => (
+      <li>
+        <h3>{s.t}</h3>
+        <p class="route-nachten">{s.nachten} {s.nachten === 1 ? "nacht" : "nachten"}</p>
+        <ul>{s.dagen.map((d, k) => <li><a href={`#dag-${s.dag + k}`}>{d.title}</a></li>)}</ul>
+      </li>
+    ))}
+  </ol>
+</div>
+<script type="application/json" id="route-kaart-data" is:inline set:html={jsonVoorHtml({ iso, kaart })} />
+<script>
+  import "../../scripts/route-kaart";
+</script>

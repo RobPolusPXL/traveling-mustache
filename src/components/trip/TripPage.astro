@@ -6,13 +6,14 @@ import Photo from "../ui/Photo.astro";
 import ReisBalk from "./ReisBalk.astro";
 import Arrow from "../ui/Arrow.astro";
 import Reislijn from "../ui/Reislijn.astro";
+import RouteKaart from "./RouteKaart.astro";
 import TripDay from "./TripDay.astro";
 import type { Reis } from "../../lib/data";
 import { maakRijen } from "../../lib/indeling";
 import { SIZES } from "../../lib/sizes";
 
-interface Props { t: Reis }
-const { t } = Astro.props;
+interface Props { t: Reis; metKaart?: boolean } // metKaart: voorlopig enkel op de proefpagina
+const { t, metKaart } = Astro.props;
 const nrs = t.days.map((_, i) => i + 1);
 const rijen = maakRijen(t.indeling ?? nrs, nrs, t.title);
 const bezocht = t.period.match(/[a-z]+ \d{4}$/)![0]; // maand en jaar
@@ -39,6 +40,8 @@ const bezocht = t.period.match(/[a-z]+ \d{4}$/)![0]; // maand en jaar
       </dl>
     </aside>
   </div>
+
+  {metKaart && t.kaart && <Section title="Onze route"><RouteKaart iso={t.countries[0].iso} kaart={t.kaart} dagen={t.days} /></Section>}
 
   <Section title="Dag per dag">
     <nav class="day-index" aria-label="Dagen">

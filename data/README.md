@@ -36,3 +36,4 @@ Foto's: zet het bestand in de nieuwste fotorepo onder `images/<land>/`, zet die 
 Maak `data/reizen/<slug>.js` met `export default { ... }`. Zie een bestaande reis voor de velden.
 `countries` bevat de slugs van de bestemmingen; `days[].places` de slugs van plaatsen in die bestemmingen.
 `indeling` werkt zoals bij een plaats, met de nummers van de dagen: `[[1, 2], [3, 4], 5]`.
+`kaart` (voorlopig enkel op `/proef/costa-rica/`) tekent de route: `stops` met naam, plaats, nachten en eerste dag, en `wegen` als reeksen punten langs de gereden weg.

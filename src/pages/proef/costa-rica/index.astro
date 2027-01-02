@@ -1,0 +1,8 @@
+---
+// Proef: de reispagina van Costa Rica met een routekaart.
+import Base from "../../../layouts/Base.astro";
+import TripPage from "../../../components/trip/TripPage.astro";
+import { trips } from "../../../lib/data";
+const t = trips.find((x) => x.slug === "costa-rica-september-2025")!;
+---
+<Base title={`Proef: ${t.title}`} description="Proefversie." path="proef/costa-rica/" noindex soort="reis"><article id="trip"><TripPage t={t} metKaart /></article></Base>
