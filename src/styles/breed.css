@@ -1,7 +1,10 @@
-/* Brede schermen (34 inch), vanaf 2200 px. .breed: home en landen. .verhaal: plaatsen en reizen. .naast en .reiskader: reis.
+/* Brede schermen (34 inch), vanaf 2200 px. .breed: home en landen. .verhaal: plaatsen en reizen. .naast en .reiskader: reis. .pertwee: plaats.
    Zonder die klasse of op een smaller scherm doet het omhulsel .b-beeld niets. */
 .hike-gal > .b-beeld { display: contents; }
 .reis-balk { display: none; }
+.p-rij, .p-kolom, .p-stuk { display: contents; }
+.hike-gal.vervolg { margin-top: 12px; }
+@media (max-width: 700px) { .hike-gal.vervolg { margin-top: 8px; } }
 /* op gsm krijgt enkel de allereerste foto van een galerij een andere vorm, niet de eerste van elk stuk */
 @media (max-width: 700px) { .gal-text ~ .b-beeld > figure:first-child:not(.sp6, .tall, .fill, .nat) .photo { aspect-ratio: 4 / 3; } }
 
@@ -118,5 +121,23 @@
       > .kader-tekst ~ div:nth-child(n + 4) { border-top: 1px solid var(--line); }
       > div:last-child { min-width: 0; }
     }
+  }
+
+  /* plaats, per twee: de stukken staan zoals ze zijn (tekst met de foto's eronder), twee naast elkaar, met dezelfde lijnen als bij een reis */
+  body.pertwee {
+    --tussen: 100px;
+    --max: calc(min(90vw, 2460px) + 48px);
+    .p-rij { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--tussen); padding: 56px 0; }
+    .p-rij + .p-rij { border-top: 1px solid var(--line); }
+    .p-rij:has(> .p-kolom + .p-kolom)::after { content: ""; position: absolute; top: 56px; bottom: 56px; left: 50%; width: 1px; background: var(--line); }
+    .p-kolom { display: flex; flex-direction: column; gap: 56px; }
+    .p-stuk { display: block; }
+    .p-kolom > * { margin-block: 0; }
+    .p-kolom > * > :first-child { margin-top: 0; }
+    .p-kolom .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tips.multi { columns: 2; column-gap: var(--tussen); }
+    .tips.multi::before { column-span: all; }
+    .tips.multi li { break-inside: avoid; }
+    .s-nav { gap: 24px var(--tussen); }
   }
 }
